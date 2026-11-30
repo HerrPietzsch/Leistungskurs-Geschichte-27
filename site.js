@@ -32,10 +32,12 @@
     controls.hidden = true;
     progress.hidden = true;
     slides.forEach(slide => slide.classList.remove("active"));
+    if (document.fullscreenElement) Promise.resolve(document.exitFullscreen?.()).catch(() => {});
   };
   startButton.addEventListener("click", () => {
     current = 0;
     document.body.classList.add("is-presenting");
+    Promise.resolve(document.documentElement.requestFullscreen?.()).catch(() => {});
     controls.hidden = false;
     progress.hidden = false;
     render();
@@ -47,6 +49,14 @@
     if (current < slides.length - 1) { current += 1; render(); }
   });
   document.querySelector("[data-present-stop]")?.addEventListener("click", stop);
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && document.body.classList.contains("is-presenting")) {
+      document.body.classList.remove("is-presenting");
+      controls.hidden = true;
+      progress.hidden = true;
+      slides.forEach(slide => slide.classList.remove("active"));
+    }
+  });
   document.addEventListener("keydown", event => {
     if (!document.body.classList.contains("is-presenting")) return;
     if (event.key === "Escape") stop();

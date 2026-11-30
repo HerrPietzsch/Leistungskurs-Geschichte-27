@@ -121,8 +121,8 @@ tfoot { background: var(--sand-light); font-weight: 800; }
 .slide-button { min-width: 44px; padding: 8px 13px; }
 body.is-presenting { overflow: hidden; background: var(--paper); }
 body.is-presenting .topbar, body.is-presenting .crumbs, body.is-presenting .lesson-toolbar, body.is-presenting .lesson-intro { display: none; }
-body.is-presenting .page { width: 100%; height: calc(100dvh - 7px); max-width: none; margin: 0; padding: clamp(22px, 5vw, 64px); }
-body.is-presenting .lesson-step { display: none; height: 100%; margin: 0; padding: clamp(26px, 5vw, 64px); overflow: auto; border: 0; border-radius: 0; box-shadow: none; }
+body.is-presenting .page { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; margin: 0; padding: 0; }
+body.is-presenting .lesson-step { position: absolute; top: 50%; left: 50%; display: none; width: min(100vw, 177.7778dvh); height: min(100dvh, 56.25vw); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); margin: 0; padding: clamp(24px, 3.5vw, 58px) clamp(30px, 4vw, 72px) 86px; overflow: auto; border: 0; border-radius: 0; box-shadow: none; }
 body.is-presenting .lesson-step.active { display: block; }
 body.is-presenting .lesson-step h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
 body.is-presenting .task-content, body.is-presenting .material-panel { font-size: clamp(1.05rem, 1.55vw, 1.35rem); }
@@ -142,8 +142,7 @@ footer { margin-top: 46px; padding: 24px 0 0; border-top: 1px solid var(--line);
   th, td { padding: 12px 11px; }
   td:last-child, th:last-child { width: 112px; }
   .presentation-controls { right: 12px; bottom: 16px; }
-  body.is-presenting .page { padding: 16px; }
-  body.is-presenting .lesson-step { padding: 22px 18px 84px; }
+  body.is-presenting .lesson-step { width: min(100vw, 177.7778dvh); height: min(100dvh, 56.25vw); padding: 22px 18px 84px; }
 }
 
 @media print {

@@ -13,6 +13,7 @@
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--ink);
   background: var(--paper);
+  font-size: 18px;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -25,9 +26,10 @@ a { color: var(--petrol); }
 a:focus-visible, button:focus-visible { outline: 3px solid #bd9859; outline-offset: 3px; }
 
 .topbar {
-  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 16px;
-  min-height: 64px; padding: 10px clamp(16px, 3vw, 36px); background: rgba(251,250,247,.97);
-  border-bottom: 1px solid var(--line);
+  position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 16px;
+  height: 64px; padding: 10px clamp(16px, 3vw, 36px); background: rgba(251,250,247,.94);
+  border-bottom: 1px solid var(--line); box-shadow: 0 8px 24px rgba(23,43,43,.08);
+  backdrop-filter: blur(14px);
 }
 .menu-button, .present-button, .slide-button {
   border: 1px solid var(--petrol); border-radius: 999px; padding: 9px 15px; background: var(--petrol);
@@ -39,8 +41,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #bd9859; outline-offs
 .topbar-crumb { color: var(--muted); font-size: .9rem; }
 
 .sidebar {
-  position: fixed; z-index: 30; inset: 64px auto 0 0; width: min(var(--sidebar-width), 86vw); padding: 24px 18px;
+  position: fixed; z-index: 60; inset: 64px auto 0 0; width: min(var(--sidebar-width), 86vw); padding: 24px 18px;
   overflow-y: auto; background: var(--petrol-deep); color: var(--white); border-right: 1px solid rgba(255,255,255,.15);
+  box-shadow: 12px 12px 34px rgba(12,35,35,.22);
 }
 .sidebar[hidden] { display: none; }
 .sidebar-title { margin: 0 12px 18px; color: var(--sand); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -48,8 +51,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #bd9859; outline-offs
 .sidebar a:hover, .sidebar a[aria-current="page"] { background: rgba(255,255,255,.13); }
 .sidebar-note { margin: 24px 12px 0; color: #d4e0dc; font-size: .88rem; }
 
-.page { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: clamp(24px, 4vw, 52px) 0 64px; }
-.page-narrow { width: min(1040px, calc(100% - 40px)); }
+.page { width: min(1600px, calc(100% - clamp(32px, 5vw, 96px))); margin: 0 auto; padding: clamp(88px, 7vw, 112px) 0 64px; }
+.page-narrow { width: min(1440px, calc(100% - clamp(32px, 5vw, 96px))); }
 .hero {
   position: relative; display: grid; place-items: center; min-height: clamp(320px, 45vw, 530px); overflow: hidden;
   margin: 0 0 32px; padding: clamp(30px, 6vw, 76px); border-radius: 28px; color: var(--white); text-align: center;
@@ -132,7 +135,7 @@ footer { margin-top: 46px; padding: 24px 0 0; border-top: 1px solid var(--line);
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 @media (max-width: 760px) {
-  .page, .page-narrow { width: min(100% - 28px, 1180px); padding-top: 22px; }
+  .page, .page-narrow { width: min(100% - 28px, 1600px); padding-top: 82px; }
   .topbar-crumb { display: none; }
   .hero { min-height: 340px; border-radius: 22px; }
   .page-hero { min-height: 205px; }

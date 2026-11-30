@@ -3,52 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174b4b">
   <title>Sequenzplan · Geschichtskultur und Identitätsbildung</title>
-  <style>
-    body { margin: 0; padding: 36px 20px; background: #eef3ef; color: #26332c; font-family: Arial, sans-serif; line-height: 1.6; }
-    main { max-width: 900px; margin: 0 auto; padding: 28px; background: #fff; border-radius: 14px; }
-    nav { max-width: 900px; margin: 0 auto 20px; }
-    nav a { color: #385244; font-weight: bold; text-decoration: none; }
-    h1 { margin-top: 0; color: #385244; }
-    table { width: 100%; border-collapse: collapse; background: #fff; }
-    caption { padding: 0 0 14px; color: #596b60; font-size: 1rem; font-weight: bold; text-align: left; }
-    th, td { padding: 12px 14px; border-bottom: 1px solid #dce6de; text-align: left; vertical-align: top; }
-    th { background: #e3eee6; color: #385244; }
-    td:last-child, th:last-child { width: 150px; text-align: center; white-space: nowrap; }
-    tfoot { font-weight: bold; }
-    @media (max-width: 600px) {
-      body { padding: 18px 10px; }
-      main { padding: 18px 14px; }
-      th, td { padding: 10px 8px; }
-      td:last-child, th:last-child { width: 100px; }
-    }
-  </style>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <nav>
-    <a href="geschichtskultur.html">← Zum Lernbereich</a>
-    &nbsp; · &nbsp;
-    <a href="index.html">Kursübersicht</a>
+  <div class="topbar">
+    <button class="menu-button" type="button" data-menu-toggle aria-controls="siteNav" aria-expanded="false">Menü</button>
+    <a class="topbar-title" href="index.html">Leistungskurs Geschichte</a>
+    <span class="topbar-spacer"></span><span class="topbar-crumb">Sequenzplan</span>
+  </div>
+  <nav class="sidebar" id="siteNav" aria-label="Hauptnavigation" hidden>
+    <p class="sidebar-title">Kursnavigation</p>
+    <a href="index.html">Kursübersicht</a><a href="lern.html">Lernbereiche</a>
+    <a href="geschichtskultur.html">Aktueller Lernbereich</a><a href="sequenzplan.html" aria-current="page">Sequenzplan</a>
+    <a href="stunde-1.html">Stunde 1</a><a href="lexikon.html">Lexikon</a>
   </nav>
-  <main>
-    <h1>Formen von Geschichtskultur und Identitätsbildung</h1>
-    <table>
-      <caption>Sequenzplan bis 06. März 2027</caption>
-      <thead><tr><th scope="col">Thema</th><th scope="col">Stundenumfang</th></tr></thead>
-      <tbody>
-        <tr><td>Geschichtskultur, Erinnerung und Identität</td><td>3 UStd.</td></tr>
-        <tr><td>Napoleon als französisches Identitätsangebot</td><td>4 UStd.</td></tr>
-        <tr><td>Deutungen der Französischen Revolution</td><td>4 UStd.</td></tr>
-        <tr><td>Deutsch-polnische Feindbilder und ihre Entstehung</td><td>6 UStd.</td></tr>
-        <tr><td>Oder-Neiße-Grenze, Entfeindung und Versöhnung</td><td>4 UStd.</td></tr>
-        <tr><td>Arminius/Hermann als nationaler Gründungsmythos</td><td>5 UStd.</td></tr>
-        <tr><td>Erinnerung an 1848/49 in BRD und DDR</td><td>4 UStd.</td></tr>
-        <tr><td>Umgang mit NS-Vergangenheit und Holocaust-Erinnerung</td><td>6 UStd.</td></tr>
-        <tr><td>Identitätsprobleme der DDR-Bevölkerung</td><td>4 UStd.</td></tr>
-        <tr><td>Europäische Identität, digitale Geschichtskultur und Abiturtransfer</td><td>5 UStd.</td></tr>
-      </tbody>
-      <tfoot><tr><td>Gesamtumfang</td><td>45 UStd.</td></tr></tfoot>
-    </table>
+  <main class="page page-narrow">
+    <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="geschichtskultur.html">Lernbereich 2</a><span>›</span><span>Sequenzplan</span></nav>
+    <header class="hero page-hero"><div class="hero-copy"><p class="eyebrow">Lernbereich 2</p><h1>Sequenzplan</h1><p>Formen von Geschichtskultur und Identitätsbildung</p></div></header>
+    <section class="panel">
+      <div class="sequence-table-wrap">
+        <table>
+          <caption>Themenfolge bis zum 6. März 2027</caption>
+          <thead><tr><th scope="col">Thema</th><th scope="col">Stundenumfang</th></tr></thead>
+          <tbody>
+            <tr><td>Geschichtskultur, Erinnerung und Identität</td><td>3 UStd.</td></tr>
+            <tr><td>Napoleon als französisches Identitätsangebot</td><td>4 UStd.</td></tr>
+            <tr><td>Deutungen der Französischen Revolution</td><td>4 UStd.</td></tr>
+            <tr><td>Deutsch-polnische Feindbilder und ihre Entstehung</td><td>6 UStd.</td></tr>
+            <tr><td>Oder-Neiße-Grenze, Entfeindung und Versöhnung</td><td>4 UStd.</td></tr>
+            <tr><td>Arminius/Hermann als nationaler Gründungsmythos</td><td>5 UStd.</td></tr>
+            <tr><td>Erinnerung an 1848/49 in BRD und DDR</td><td>4 UStd.</td></tr>
+            <tr><td>Umgang mit NS-Vergangenheit und Holocaust-Erinnerung</td><td>6 UStd.</td></tr>
+            <tr><td>Identitätsprobleme der DDR-Bevölkerung</td><td>4 UStd.</td></tr>
+            <tr><td>Europäische Identität, digitale Geschichtskultur und Abiturtransfer</td><td>5 UStd.</td></tr>
+          </tbody>
+          <tfoot><tr><td>Gesamtumfang</td><td>45 UStd.</td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+    <footer><a href="geschichtskultur.html">Zur Übersicht des Lernbereichs</a></footer>
   </main>
 </body>
 </html>

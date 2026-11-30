@@ -3,35 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174b4b">
   <title>Lernbereiche · Leistungskurs Geschichte</title>
-  <style>
-    body { margin: 0; padding: 36px 20px; background: #eef3ef; color: #26332c; font-family: Arial, sans-serif; line-height: 1.6; }
-    main { max-width: 900px; margin: 0 auto; }
-    nav { margin-bottom: 20px; }
-    nav a { color: #385244; font-weight: bold; text-decoration: none; }
-    header, .karte { padding: 28px; margin-bottom: 20px; background: #fff; border-radius: 14px; }
-    header { border-left: 8px solid #78917f; }
-    h1, h2 { color: #385244; }
-    .status { display: inline-block; padding: 4px 10px; border-radius: 20px; background: #e3eee6; color: #385244; font-size: 0.9rem; font-weight: bold; }
-    .karte { display: block; color: inherit; text-decoration: none; box-shadow: 0 4px 16px #29463a12; }
-    .karte:hover, .karte:focus { outline: 3px solid #78917f; outline-offset: 2px; }
-    .link { color: #385244; font-weight: bold; }
-  </style>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <main>
-    <nav><a href="index.html">← Zur Kursübersicht</a></nav>
-    <header>
-      <p>Lernbereiche</p>
-      <h1>Geschichte · Jahrgangsstufe 12</h1>
-      <p>Hier findest du den aktuellen Lernbereich mit Sequenzplan und Einzelstunden.</p>
+  <div class="topbar">
+    <button class="menu-button" type="button" data-menu-toggle aria-controls="siteNav" aria-expanded="false">Menü</button>
+    <a class="topbar-title" href="index.html">Leistungskurs Geschichte</a>
+    <span class="topbar-spacer"></span><span class="topbar-crumb">Lernbereiche</span>
+  </div>
+  <nav class="sidebar" id="siteNav" aria-label="Hauptnavigation" hidden>
+    <p class="sidebar-title">Kursnavigation</p>
+    <a href="index.html">Kursübersicht</a><a href="lern.html" aria-current="page">Lernbereiche</a>
+    <a href="geschichtskultur.html">Aktueller Lernbereich</a><a href="sequenzplan.html">Sequenzplan</a>
+    <a href="stunde-1.html">Stunde 1</a><a href="lexikon.html">Lexikon</a>
+  </nav>
+  <main class="page page-narrow">
+    <header class="hero page-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Jahrgangsstufe 12</p>
+        <h1>Lernbereiche</h1>
+        <p>Der aktuelle Lernbereich mit Sequenzplan, Einzelstunden und Arbeitsmaterialien.</p>
+      </div>
     </header>
-    <a class="karte" href="geschichtskultur.html">
-      <span class="status">Aktuell</span>
-      <h2>Lernbereich 2: Formen von Geschichtskultur und Identitätsbildung</h2>
-      <p>Öffne die Übersicht mit eigenen Links zum Sequenzplan und zu den Einzelstunden.</p>
-      <span class="link">Zum Lernbereich →</span>
-    </a>
+    <section class="card-grid">
+      <a class="card" href="geschichtskultur.html">
+        <span class="status">Aktuell</span>
+        <h2>Formen von Geschichtskultur und Identitätsbildung</h2>
+        <p>Arbeite mit historischen Deutungen, Erinnerungsorten und Identitätsangeboten.</p>
+        <span class="card-link">Lernbereich öffnen →</span>
+      </a>
+    </section>
+    <footer><a href="index.html">Zur Kursübersicht</a></footer>
   </main>
 </body>
 </html>

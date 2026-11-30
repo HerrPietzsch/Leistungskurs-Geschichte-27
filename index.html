@@ -3,126 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174b4b">
   <title>Leistungskurs Geschichte</title>
-  <style>
-    :root {
-      --dark: #29463a;
-      --green: #547663;
-      --pale: #eef3ef;
-      --text: #26332c;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 40px 20px;
-      background: var(--pale);
-      color: var(--text);
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-    }
-
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    header {
-      padding: 42px;
-      margin-bottom: 28px;
-      background: white;
-      border-left: 8px solid var(--green);
-      border-radius: 14px;
-    }
-
-    .kicker {
-      margin: 0 0 8px;
-      color: var(--green);
-      font-size: 0.95rem;
-      letter-spacing: 0.04em;
-    }
-
-    h1 {
-      margin: 0;
-      color: var(--dark);
-      font-size: clamp(2rem, 5vw, 3rem);
-    }
-
-    header p:last-child {
-      max-width: 650px;
-      margin-bottom: 0;
-    }
-
-    .seitenwahl {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .karte {
-      display: block;
-      padding: 28px;
-      background: white;
-      border-radius: 14px;
-      color: inherit;
-      text-decoration: none;
-      box-shadow: 0 4px 16px #29463a12;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .karte:hover,
-    .karte:focus {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 22px #29463a20;
-      outline: 3px solid var(--green);
-      outline-offset: 2px;
-    }
-
-    .karte h2 {
-      margin-top: 0;
-      color: var(--dark);
-    }
-
-    .pfeil {
-      color: var(--green);
-      font-weight: bold;
-    }
-
-    footer {
-      padding: 24px 4px;
-      color: #607066;
-      font-size: 0.9rem;
-    }
-  </style>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <main>
-    <header>
-      <p class="kicker">Kursübersicht · Jahrgangsstufe 12</p>
-      <h1>Leistungskurs Geschichte</h1>
-      <p>Hier findest du die Lernbereiche, Aufgaben, Quellen und gesicherten Ergebnisse unseres Kurses.</p>
+  <div class="topbar">
+    <button class="menu-button" type="button" data-menu-toggle aria-controls="siteNav" aria-expanded="false">Menü</button>
+    <a class="topbar-title" href="index.html">Leistungskurs Geschichte</a>
+    <span class="topbar-spacer"></span>
+    <span class="topbar-crumb">Jahrgangsstufe 12</span>
+  </div>
+  <nav class="sidebar" id="siteNav" aria-label="Hauptnavigation" hidden>
+    <p class="sidebar-title">Kursnavigation</p>
+    <a href="index.html" aria-current="page">Kursübersicht</a>
+    <a href="lern.html">Lernbereiche</a>
+    <a href="geschichtskultur.html">Aktueller Lernbereich</a>
+    <a href="sequenzplan.html">Sequenzplan</a>
+    <a href="stunde-1.html">Stunde 1</a>
+    <a href="lexikon.html">Lexikon</a>
+    <p class="sidebar-note">Quellen, Aufgaben und Materialien zum selbstständigen Arbeiten.</p>
+  </nav>
+  <main class="page">
+    <header class="hero hero-image">
+      <div class="hero-copy">
+        <p class="eyebrow">Kursübersicht · Jahrgangsstufe 12</p>
+        <h1>Leistungskurs Geschichte</h1>
+        <p>Vergangenheit verstehen. Geschichte deuten. Gegenwart einordnen.</p>
+      </div>
     </header>
-
-    <nav class="seitenwahl" aria-label="Kursbereiche">
-      <a class="karte" href="lern.html">
-        <h2>Lernbereiche</h2>
-        <p>Öffne den aktuellen Lernbereich und arbeite dich durch die Stunden und Materialien.</p>
-        <span class="pfeil">Zu den Lernbereichen →</span>
-      </a>
-
-      <a class="karte" href="lexikon.html">
-        <h2>Lexikon</h2>
-        <p>Finde wichtige Fachbegriffe, geordnet nach Lernbereichen.</p>
-        <span class="pfeil">Zum Lexikon →</span>
-      </a>
-    </nav>
-
-    <footer>
-      Leistungskurs Geschichte · Kursmaterialien und Arbeitsergebnisse
-    </footer>
+    <section aria-labelledby="start-heading">
+      <div class="section-heading">
+        <h2 id="start-heading">Dein Kurs auf einen Blick</h2>
+        <p>Öffne einen Bereich, bearbeite Aufgaben und greife auf Materialien und gesicherte Ergebnisse zu.</p>
+      </div>
+      <div class="card-grid">
+        <a class="card" href="lern.html">
+          <span class="card-kicker">Unterricht und Arbeit</span>
+          <h2>Lernbereiche</h2>
+          <p>Hier findest du den aktuellen Lernbereich, Sequenzpläne, Einzelstunden, Quellen und Zusatzaufgaben.</p>
+          <span class="card-link">Zu den Lernbereichen →</span>
+        </a>
+        <a class="card" href="lexikon.html">
+          <span class="card-kicker">Begriffe und Überblick</span>
+          <h2>Lexikon</h2>
+          <p>Wichtige Fachbegriffe zum Wiederholen und Nachschlagen.</p>
+          <span class="card-link">Zum Lexikon →</span>
+        </a>
+      </div>
+    </section>
+    <footer>Leistungskurs Geschichte · Kursmaterialien und Arbeitsergebnisse</footer>
   </main>
 </body>
 </html>

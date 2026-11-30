@@ -3,64 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174b4b">
   <title>Stunde 1 · Geschichtskultur und Identitätsbildung</title>
-  <style>
-    body { margin: 0; padding: 36px 20px; background: #eef3ef; color: #26332c; font-family: Arial, sans-serif; line-height: 1.6; }
-    main { max-width: 900px; margin: 0 auto; padding: 28px; background: #fff; border-radius: 14px; }
-    nav { margin-bottom: 20px; }
-    nav a { color: #385244; font-weight: bold; text-decoration: none; }
-    h1, h2 { color: #385244; }
-    h2 { margin-top: 28px; }
-    .hinweis { color: #596b60; }
-    li { margin-bottom: 12px; }
-    blockquote { margin: 12px 0; padding: 12px 18px; border-left: 4px solid #78917f; background: #f4f7f4; }
-  </style>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <nav>
-    <a href="geschichtskultur.html">← Zur Übersicht des Lernbereichs</a>
-    &nbsp; · &nbsp;
-    <a href="index.html">Kursübersicht</a>
+  <div class="topbar">
+    <button class="menu-button" type="button" data-menu-toggle aria-controls="siteNav" aria-expanded="false">Menü</button>
+    <a class="topbar-title" href="index.html">Leistungskurs Geschichte</a>
+    <span class="topbar-spacer"></span><span class="topbar-crumb">Lernbereich 2 · Stunde 1</span>
+  </div>
+  <nav class="sidebar" id="siteNav" aria-label="Hauptnavigation" hidden>
+    <p class="sidebar-title">Kursnavigation</p>
+    <a href="index.html">Kursübersicht</a><a href="lern.html">Lernbereiche</a>
+    <a href="geschichtskultur.html">Aktueller Lernbereich</a><a href="sequenzplan.html">Sequenzplan</a>
+    <a href="stunde-1.html" aria-current="page">Stunde 1</a><a href="lexikon.html">Lexikon</a>
   </nav>
-  <main>
-    <p class="hinweis">Lernbereich 2 · Einzelstunde</p>
-    <h1>Geschichte, Erinnerung und Identität</h1>
-    <p><strong>Stundenfrage:</strong> Wer entscheidet, was von der Vergangenheit sichtbar bleibt – und was sie für uns bedeutet?</p>
-    <p><strong>Material:</strong> Lehrbuch S. 474–478 (im digitalen Buch: S. 472–476). Bearbeite die Aufgaben selbstständig und schriftlich. Notiere bei Antworten zum Lehrbuch die passende Seite oder Überschrift.</p>
-
-    <h2>1. Ein Denkmal verschwindet</h2>
-    <p>Betrachte auf S. 474 das Foto M1 „Abbau des Lenin-Denkmals“.</p>
-    <ol>
-      <li>Beschreibe das Foto möglichst genau. Halte fest, was zu sehen ist und was du über die Situation erfährst.</li>
-      <li>Formuliere zwei Fragen, die du beim Betrachten des Fotos hast. Notiere außerdem eine erste Vermutung: Was könnte der Abbau eines Denkmals über den Umgang einer Gesellschaft mit ihrer Vergangenheit aussagen?</li>
-    </ol>
-
-    <h2>2. Vergangenheit und Geschichte</h2>
-    <p>Lies auf S. 474 den Abschnitt „Was ist Geschichte?“.</p>
-    <ol>
-      <li>Arbeite heraus, worin sich die Begriffe <em>Vergangenheit</em> und <em>Geschichte</em> unterscheiden.</li>
-      <li>Erkläre, weshalb Geschichte nicht einfach eine vollständige Wiedergabe der Vergangenheit ist. Gehe dabei darauf ein, welche Bedeutung Quellen und die Perspektive der Forschenden haben.</li>
-    </ol>
-
-    <h2>3. Zentrale Begriffe</h2>
-    <p>Lies auf S. 476–478 die Abschnitte zu Geschichtsbewusstsein, Geschichtskultur und Erinnerungskultur.</p>
-    <ol>
-      <li>Definiere die Begriffe <em>Geschichtsbewusstsein</em>, <em>Geschichtskultur</em> und <em>Erinnerungskultur</em> in eigenen Worten.</li>
-      <li>Unterscheide das <em>kommunikative Gedächtnis</em> vom <em>kulturellen Gedächtnis</em>. Ergänze für beide Begriffe ein Beispiel.</li>
-      <li>Ordne jedem der fünf Begriffe ein passendes Beispiel zu: Geschichtsbewusstsein, Geschichtskultur, Erinnerungskultur, kommunikatives Gedächtnis und kulturelles Gedächtnis.</li>
-    </ol>
-
-    <h2>4. Das Lenin-Denkmal als Erinnerungsort</h2>
-    <p>Nutze deine Ergebnisse aus den Aufgaben 1 bis 3 und beziehe dich erneut auf M1.</p>
-    <ol>
-      <li>Erkläre, welche Bedeutung das Lenin-Denkmal vor seinem Abbau für eine Gesellschaft oder politische Gruppe gehabt haben könnte. Beziehe dich auf die Bildunterschrift und dein Wissen über Denkmäler als Formen der Geschichtskultur.</li>
-      <li>Erläutere, wie der Abbau des Denkmals das öffentliche Erinnern verändern kann. Verwende dabei mindestens drei der Begriffe aus Aufgabe 3.</li>
-    </ol>
-
-    <h2>5. Abschließende Stellungnahme</h2>
-    <p>Nimm Stellung zu der Aussage:</p>
-    <blockquote>„Wenn ein Denkmal abgebaut wird, wird Geschichte vergessen.“</blockquote>
-    <p>Begründe deine Position mit mindestens zwei Argumenten. Verwende dabei die Begriffe <em>Vergangenheit</em>, <em>Geschichte</em> und <em>Erinnerungskultur</em>.</p>
+  <main class="page">
+    <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="geschichtskultur.html">Lernbereich 2</a><span>›</span><span>Einzelstunde 1</span></nav>
+    <header class="hero page-hero lesson-intro">
+      <div class="hero-copy"><p class="eyebrow">Lernbereich 2 · Einzelstunde</p><h1>Geschichte, Erinnerung und Identität</h1>
+        <p><strong>Stundenfrage:</strong> Wer entscheidet, was von der Vergangenheit sichtbar bleibt – und was sie für uns bedeutet?</p>
+      </div>
+    </header>
+    <div class="lesson-toolbar">
+      <p>Arbeite selbstständig und schriftlich. Notiere bei Antworten zum Lehrbuch die passende Seite oder Überschrift.</p>
+      <button class="present-button" type="button" data-present-start>Präsentation starten</button>
+    </div>
+    <section class="lesson-step">
+      <h2>1. Ein Denkmal verschwindet</h2>
+      <div class="lesson-columns">
+        <aside class="material-panel"><h3>Material</h3><p>Lehrbuch S. 474: Foto M1 „Abbau des Lenin-Denkmals“.</p></aside>
+        <div class="task-content"><ol>
+          <li>Beschreibe das Foto möglichst genau. Halte fest, was zu sehen ist und was du über die Situation erfährst.</li>
+          <li>Formuliere zwei Fragen, die du beim Betrachten des Fotos hast. Notiere außerdem eine erste Vermutung: Was könnte der Abbau eines Denkmals über den Umgang einer Gesellschaft mit ihrer Vergangenheit aussagen?</li>
+        </ol></div>
+      </div>
+    </section>
+    <section class="lesson-step">
+      <h2>2. Vergangenheit und Geschichte</h2>
+      <div class="lesson-columns">
+        <aside class="material-panel"><h3>Material</h3><p>Lehrbuch S. 474, Abschnitt „Was ist Geschichte?“</p></aside>
+        <div class="task-content"><ol>
+          <li>Arbeite heraus, worin sich die Begriffe <em>Vergangenheit</em> und <em>Geschichte</em> unterscheiden.</li>
+          <li>Erkläre, weshalb Geschichte nicht einfach eine vollständige Wiedergabe der Vergangenheit ist. Gehe dabei darauf ein, welche Bedeutung Quellen und die Perspektive der Forschenden haben.</li>
+        </ol></div>
+      </div>
+    </section>
+    <section class="lesson-step">
+      <h2>3. Zentrale Begriffe</h2>
+      <div class="lesson-columns">
+        <aside class="material-panel"><h3>Material</h3><p>Lehrbuch S. 476–478: Abschnitte zu Geschichtsbewusstsein, Geschichtskultur und Erinnerungskultur.</p></aside>
+        <div class="task-content"><ol>
+          <li>Definiere die Begriffe <em>Geschichtsbewusstsein</em>, <em>Geschichtskultur</em> und <em>Erinnerungskultur</em> in eigenen Worten.</li>
+          <li>Unterscheide das <em>kommunikative Gedächtnis</em> vom <em>kulturellen Gedächtnis</em>. Ergänze für beide Begriffe ein Beispiel.</li>
+          <li>Ordne jedem der fünf Begriffe ein passendes Beispiel zu: Geschichtsbewusstsein, Geschichtskultur, Erinnerungskultur, kommunikatives Gedächtnis und kulturelles Gedächtnis.</li>
+        </ol></div>
+      </div>
+    </section>
+    <section class="lesson-step">
+      <h2>4. Das Lenin-Denkmal als Erinnerungsort</h2>
+      <div class="lesson-columns">
+        <aside class="material-panel"><h3>Material</h3><p>Lehrbuch S. 474, Foto M1. Nutze außerdem deine Ergebnisse aus den Aufgaben 1 bis 3.</p></aside>
+        <div class="task-content"><ol>
+          <li>Erkläre, welche Bedeutung das Lenin-Denkmal vor seinem Abbau für eine Gesellschaft oder politische Gruppe gehabt haben könnte. Beziehe dich auf die Bildunterschrift und dein Wissen über Denkmäler als Formen der Geschichtskultur.</li>
+          <li>Erläutere, wie der Abbau des Denkmals das öffentliche Erinnern verändern kann. Verwende dabei mindestens drei der Begriffe aus Aufgabe 3.</li>
+        </ol></div>
+      </div>
+    </section>
+    <section class="lesson-step">
+      <h2>5. Abschließende Stellungnahme</h2>
+      <div class="lesson-columns">
+        <aside class="material-panel"><h3>Impuls</h3><p>„Wenn ein Denkmal abgebaut wird, wird Geschichte vergessen.“</p></aside>
+        <div class="task-content"><p>Beurteile die Aussage. Begründe deine Position mit mindestens zwei Argumenten und verwende dabei die Begriffe <em>Vergangenheit</em>, <em>Geschichte</em> und <em>Erinnerungskultur</em>.</p></div>
+      </div>
+    </section>
+    <footer><a href="geschichtskultur.html">Zur Übersicht des Lernbereichs</a></footer>
   </main>
+  <div class="presentation-controls" data-present-controls hidden aria-label="Präsentationssteuerung">
+    <button class="slide-button" type="button" data-slide-previous aria-label="Vorherige Ansicht">←</button>
+    <span class="slide-count" data-slide-count aria-live="polite">1 / 5</span>
+    <button class="slide-button" type="button" data-slide-next aria-label="Nächste Ansicht">→</button>
+    <button class="menu-button" type="button" data-present-stop>Beenden</button>
+  </div>
+  <div class="presentation-progress" data-progress hidden aria-hidden="true"><span data-progress-fill></span></div>
 </body>
 </html>

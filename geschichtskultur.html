@@ -17,10 +17,14 @@
     main {
       max-width: 900px;
       margin: 0 auto;
+      padding: 28px;
+      background: #fff;
+      border-radius: 14px;
     }
 
     nav {
-      margin-bottom: 20px;
+      max-width: 900px;
+      margin: 0 auto 20px;
     }
 
     nav a {
@@ -29,66 +33,99 @@
       text-decoration: none;
     }
 
-    header, section {
-      padding: 28px;
-      margin-bottom: 20px;
-      background: white;
-      border-radius: 14px;
-    }
-
-    header {
-      border-left: 8px solid #78917f;
-    }
-
-    h1, h2, h3 {
+    h1 {
+      margin-top: 0;
       color: #385244;
     }
 
-    .hinweis {
-      color: #596b60;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
     }
 
-    .markierung {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 20px;
+    caption {
+      padding: 0 0 14px;
+      color: #596b60;
+      font-size: 1rem;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #dce6de;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
       background: #e3eee6;
       color: #385244;
-      font-size: 0.9rem;
+    }
+
+    td:last-child, th:last-child {
+      width: 150px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    tfoot {
       font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 18px 10px;
+      }
+
+      main {
+        padding: 18px 14px;
+      }
+
+      th, td {
+        padding: 10px 8px;
+      }
+
+      td:last-child, th:last-child {
+        width: 100px;
+      }
     }
   </style>
 </head>
 <body>
+  <nav>
+    <a href="lern.html">← Zu den Lernbereichen</a>
+    &nbsp; · &nbsp;
+    <a href="index.html">Kursübersicht</a>
+  </nav>
+
   <main>
-    <nav>
-      <a href="lern.html">← Zu den Lernbereichen</a>
-      &nbsp; · &nbsp;
-      <a href="index.html">Kursübersicht</a>
-    </nav>
-
-    <header>
-      <p class="hinweis">Lernbereich 2 · Leistungskurs Geschichte 12</p>
-      <h1>Formen von Geschichtskultur und Identitätsbildung</h1>
-      <p>Hier findest du die Stunden, Aufgaben, Quellen, Materialien und gesicherten Ergebnisse dieses Lernbereichs.</p>
-    </header>
-
-    <section id="aktuelle-stunde">
-      <span class="markierung">Aktuelle Stunde</span>
-      <h2>Stunde 1</h2>
-
-      <h3>Stundenfrage und Ziel</h3>
-      <p class="hinweis">Wird gemeinsam ergänzt.</p>
-
-      <h3>Aufgaben</h3>
-      <p class="hinweis">Die Arbeitsaufträge erscheinen hier.</p>
-
-      <h3>Quellen und Materialien</h3>
-      <p class="hinweis">Quellen und Materialien werden hier verlinkt.</p>
-
-      <h3>Gesicherte Ergebnisse</h3>
-      <p class="hinweis">Die Ergebnisse und Merksätze werden nach der Auswertung ergänzt.</p>
-    </section>
+    <h1>Formen von Geschichtskultur und Identitätsbildung</h1>
+    <table>
+      <caption>Sequenzplan bis 06. März 2027</caption>
+      <thead>
+        <tr>
+          <th scope="col">Thema</th>
+          <th scope="col">Stundenumfang</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Geschichtskultur, Erinnerung und Identität</td><td>3 UStd.</td></tr>
+        <tr><td>Napoleon als französisches Identitätsangebot</td><td>4 UStd.</td></tr>
+        <tr><td>Deutungen der Französischen Revolution</td><td>4 UStd.</td></tr>
+        <tr><td>Deutsch-polnische Feindbilder und ihre Entstehung</td><td>6 UStd.</td></tr>
+        <tr><td>Oder-Neiße-Grenze, Entfeindung und Versöhnung</td><td>4 UStd.</td></tr>
+        <tr><td>Arminius/Hermann als nationaler Gründungsmythos</td><td>5 UStd.</td></tr>
+        <tr><td>Erinnerung an 1848/49 in BRD und DDR</td><td>4 UStd.</td></tr>
+        <tr><td>Umgang mit NS-Vergangenheit und Holocaust-Erinnerung</td><td>6 UStd.</td></tr>
+        <tr><td>Identitätsprobleme der DDR-Bevölkerung</td><td>4 UStd.</td></tr>
+        <tr><td>Europäische Identität, digitale Geschichtskultur und Abiturtransfer</td><td>5 UStd.</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td>Gesamtumfang</td><td>45 UStd.</td></tr>
+      </tfoot>
+    </table>
   </main>
 </body>
 </html>

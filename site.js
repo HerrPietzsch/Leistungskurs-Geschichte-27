@@ -84,7 +84,7 @@
       <section class="tool-view" data-tool-view="wheel" hidden>
         <div class="wheel-layout">
           <div class="wheel-stage">
-            <canvas class="wheel-canvas" data-wheel-canvas width="720" height="720" role="img" aria-label="Farbiges Glücksrad"></canvas>
+            <canvas class="wheel-canvas" data-wheel-canvas width="1200" height="1200" role="img" aria-label="Farbiges Glücksrad"></canvas>
             <span class="wheel-pointer" aria-hidden="true"></span>
             <span class="wheel-hub" aria-hidden="true">DREHEN</span>
           </div>
@@ -290,6 +290,35 @@
           oscillator.stop(start + duration);
         } catch {}
       };
+      const applause = () => {
+        const sampleDuration = 0.075;
+        const buffer = audio.createBuffer(1, Math.floor(audio.sampleRate * sampleDuration), audio.sampleRate);
+        const samples = buffer.getChannelData(0);
+        for (let i = 0; i < samples.length; i++) {
+          const fade = 1 - i / samples.length;
+          samples[i] = (Math.random() * 2 - 1) * fade * fade;
+        }
+        const master = audio.createGain();
+        master.gain.value = 0.28;
+        master.connect(audio.destination);
+        for (let pair = 0; pair < 42; pair++) {
+          const moment = audio.currentTime + 0.08 + Math.random() * 2.05;
+          [0, 0.055 + Math.random() * 0.04].forEach(delay => {
+            const clap = audio.createBufferSource();
+            const filter = audio.createBiquadFilter();
+            const volume = audio.createGain();
+            clap.buffer = buffer;
+            filter.type = "bandpass";
+            filter.frequency.value = 950 + Math.random() * 2100;
+            filter.Q.value = 0.8;
+            volume.gain.value = 0.13 + Math.random() * 0.18;
+            clap.connect(filter);
+            filter.connect(volume);
+            volume.connect(master);
+            clap.start(moment + delay);
+          });
+        }
+      };
       return {
         tick(progress, index) {
           const pitch = Math.max(390, 1050 - progress * 560 + (index % 2) * 55);
@@ -297,9 +326,9 @@
         },
         winner() {
           [784, 988, 1175, 1568].forEach((pitch, index) => tone(pitch, 0.12, 0.065, index * 0.1));
-          window.setTimeout(() => audio.close?.().catch(() => {}), 850);
-        },
-        close() { window.setTimeout(() => audio.close?.().catch(() => {}), 850); }
+          applause();
+          window.setTimeout(() => audio.close?.().catch(() => {}), 3000);
+        }
       };
     } catch { return null; }
   };

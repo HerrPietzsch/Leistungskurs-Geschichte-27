@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=League+Spartan:wght@400;500;600;700;800;900&display=swap");
 
 :root {
   --petrol: #174b4b;
@@ -463,4 +463,201 @@ body.is-presenting .lesson-step td {
   body.is-presenting .lesson-step .task-list {
     font-size: clamp(1.05rem, 4vw, 1.3rem);
   }
+}
+
+/* ── Neue Kursgestaltung: Waldgrün, Raster und klare Typografie ── */
+:root {
+  --petrol: #254a28;
+  --petrol-deep: #17381d;
+  --petrol-soft: #e8eee5;
+  --sand: #d3b778;
+  --sand-light: #f2efe7;
+  --paper: #f4f5f0;
+  --ink: #1b2d20;
+  --muted: #647064;
+  --line: #d8ded5;
+  font-family: "DM Sans", Aptos, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 19px;
+}
+body { background: var(--paper); color: var(--ink); }
+h1, h2, h3, .topbar-title, .card h2, .card h3 {
+  font-family: "League Spartan", "Arial Narrow", Aptos, "Segoe UI", sans-serif;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+.topbar {
+  background: rgba(248,249,245,.94);
+  border-bottom-color: rgba(23,56,29,.16);
+  box-shadow: 0 6px 24px rgba(18,43,22,.08);
+}
+.menu-button, .present-button, .slide-button {
+  border-color: var(--petrol-deep);
+  background: var(--petrol-deep);
+  font-family: "DM Sans", Aptos, sans-serif;
+}
+.menu-button { background: transparent; color: var(--petrol-deep); }
+.sidebar { background: var(--petrol-deep); }
+.page { width: min(1920px, calc(100% - 56px)); }
+.hero {
+  border-radius: 24px;
+  background-color: var(--petrol-deep);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 44px, rgba(240,245,232,.075) 45px 46px),
+    repeating-linear-gradient(90deg, transparent 0 44px, rgba(240,245,232,.075) 45px 46px),
+    linear-gradient(135deg, #254a28, #17381d);
+  box-shadow: 0 18px 42px rgba(20,50,24,.14);
+}
+.hero-image {
+  background-image:
+    linear-gradient(90deg, rgba(16,47,22,.86), rgba(16,47,22,.49)),
+    url("history-collage.webp");
+  background-position: center, center 48%;
+  background-size: cover, cover;
+}
+.hero-image::before {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 48px, rgba(244,247,240,.10) 49px 50px),
+    repeating-linear-gradient(90deg, transparent 0 48px, rgba(244,247,240,.10) 49px 50px);
+}
+.hero .eyebrow { color: #e2d2a8; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 5.2rem); }
+.hero p:last-child { color: #f0f2eb; }
+.page-hero { min-height: 300px; }
+.card, .panel, .task-card, .material-card {
+  border-color: var(--line);
+  border-radius: 18px;
+  box-shadow: 0 8px 26px rgba(23,56,29,.06);
+}
+.card { border-top: 4px solid var(--petrol); background: #fff; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(23,56,29,.10); }
+.card h2, .card h3, .section-heading h2, .panel h2, .panel h3 { color: var(--petrol-deep); }
+.card-kicker, .status {
+  background: #e8e4d7;
+  color: var(--petrol-deep);
+  letter-spacing: .025em;
+}
+.lesson-step {
+  border-color: var(--line);
+  background: #fff;
+}
+.lesson-step h2 { color: var(--petrol-deep); }
+.material-panel { background: #f2f1e9; }
+.quote { border-left-color: var(--sand); background: #f2f1e9; }
+.presentation-progress { background: #d6ddd2; }
+.presentation-progress > span { background: var(--petrol); }
+.presentation-controls {
+  border-color: rgba(23,56,29,.18);
+  background: rgba(247,248,244,.98);
+}
+.slide-count { color: var(--petrol-deep); }
+.lk-tool-toolbar { background: rgba(23,56,29,.98); }
+.lk-tool-button { font-family: "DM Sans", Aptos, sans-serif; }
+.tool-popover { border-radius: 18px; }
+
+body.is-presenting { padding-bottom: 96px; background: #eef0ea; }
+body.is-presenting .lesson-step {
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+  background-color: #f5f5f0;
+  background-image:
+    linear-gradient(180deg, rgba(231,235,226,.7) 0%, rgba(245,245,240,0) 38%),
+    repeating-linear-gradient(0deg, transparent 0 48px, rgba(37,74,40,.055) 49px 50px),
+    repeating-linear-gradient(90deg, transparent 0 48px, rgba(37,74,40,.055) 49px 50px);
+  color: #203524;
+  font-family: "DM Sans", Aptos, "Segoe UI", sans-serif;
+  line-height: 1.48;
+}
+body.is-presenting .lesson-step:nth-of-type(even) {
+  background-color: #1d4323;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.025), transparent 40%),
+    repeating-linear-gradient(0deg, transparent 0 48px, rgba(239,244,232,.07) 49px 50px),
+    repeating-linear-gradient(90deg, transparent 0 48px, rgba(239,244,232,.07) 49px 50px);
+  color: #f4f5ef;
+}
+body.is-presenting .lesson-step h2 {
+  position: relative;
+  margin: 0 0 clamp(20px, 2.6vh, 36px);
+  padding: .08em 0 .25em .3em;
+  border: 0;
+  border-left: 7px solid #c9ab69;
+  color: var(--petrol-deep);
+  font-family: "League Spartan", "Arial Narrow", Aptos, sans-serif;
+  font-size: clamp(2.7rem, 4.7vw, 5rem);
+  font-weight: 800;
+  line-height: .98;
+  letter-spacing: -.045em;
+}
+body.is-presenting .lesson-step:nth-of-type(even) h2 { color: #fff; }
+body.is-presenting .lesson-step h3 {
+  color: var(--petrol-deep);
+  font-family: "League Spartan", Aptos, sans-serif;
+  font-size: clamp(1.25rem, 1.65vw, 1.7rem);
+  font-weight: 750;
+}
+body.is-presenting .lesson-step > p,
+body.is-presenting .lesson-step .panel,
+body.is-presenting .lesson-step .material-panel,
+body.is-presenting .lesson-step .task-content,
+body.is-presenting .lesson-step .task-list {
+  font-size: clamp(1.28rem, 1.65vw, 1.72rem);
+  line-height: 1.48;
+}
+body.is-presenting .lesson-step .material-panel {
+  padding: clamp(16px, 1.8vw, 25px);
+  border: 0;
+  border-left: 5px solid #c9ab69;
+  border-radius: 0 14px 14px 0;
+  background: rgba(255,255,255,.78);
+  color: #213725;
+}
+body.is-presenting .lesson-step:nth-of-type(even) .material-panel {
+  background: rgba(255,255,255,.10);
+  color: #f4f5ef;
+}
+body.is-presenting .lesson-step:nth-of-type(even) .material-panel h3 { color: #e6d5aa; }
+body.is-presenting .lesson-step .task-list { padding-left: 1.4em; }
+body.is-presenting .lesson-step .task-list li { margin: .55em 0; padding-left: .25em; }
+body.is-presenting .lesson-step .task-list li::marker { color: #b28c55; font-weight: 800; }
+body.is-presenting .lesson-step:nth-of-type(even) a { color: #e9d39b; }
+body.is-presenting .lesson-step:nth-of-type(even) .muted,
+body.is-presenting .lesson-step:nth-of-type(even) .source-note { color: #e1e8dc; }
+body.is-presenting .lesson-step .quote {
+  padding: .8em 1em;
+  border-left: 6px solid #c9ab69;
+  border-radius: 0 12px 12px 0;
+  background: rgba(255,255,255,.78);
+  color: #1d3d22;
+  font-size: clamp(1.35rem, 1.75vw, 1.8rem);
+  line-height: 1.45;
+}
+body.is-presenting .lesson-step figcaption,
+body.is-presenting .lesson-step .source-meta,
+body.is-presenting .lesson-step .source-note { font-size: clamp(1rem, 1.15vw, 1.2rem); line-height: 1.42; }
+body.is-presenting .lesson-step .image-pair figure,
+body.is-presenting .lesson-step .source-card {
+  border-color: rgba(23,56,29,.16);
+  border-radius: 12px;
+}
+body.is-presenting .lesson-step:nth-of-type(even) .source-card,
+body.is-presenting .lesson-step:nth-of-type(even) .image-pair figure { color: var(--ink); }
+body.is-presenting .lesson-step table { font-size: clamp(1.05rem, 1.35vw, 1.4rem); }
+body.is-presenting .lesson-step th { background: #dce5d8; color: #18371d; }
+body.is-presenting .lesson-step td { color: #203524; }
+body.is-presenting .lesson-step:nth-of-type(even) .overview-wrap { background: #fff; }
+body.is-presenting .lesson-step:nth-of-type(even) .quote { color: #1d3d22; }
+body.is-presenting .lesson-step:nth-of-type(even) .hint-box { color: #203524; }
+body.is-presenting .lesson-step:nth-of-type(even) .panel { color: #203524; }
+@media (max-width: 760px) {
+  .page, .page-narrow { width: calc(100% - 28px); }
+  .hero { border-radius: 18px; }
+  body.is-presenting .lesson-step h2 { font-size: clamp(2rem, 7vw, 3rem); }
+  body.is-presenting .lesson-step > p,
+  body.is-presenting .lesson-step .panel,
+  body.is-presenting .lesson-step .material-panel,
+  body.is-presenting .lesson-step .task-content,
+  body.is-presenting .lesson-step .task-list { font-size: clamp(1.05rem, 4vw, 1.3rem); }
 }

@@ -173,11 +173,11 @@
     } catch { return []; }
   };
   const activeNameInput = () => nameInputs.find(input => !input.closest("[data-tool-view]").hidden) || nameInputs[0];
-  const namesFromInput = () => activeNameInput().value.split(/[\\n,;]+/).map(name => name.trim()).filter(Boolean);
+  const namesFromInput = () => activeNameInput().value.split(String.fromCharCode(10)).flatMap(line => line.split(/[;,]+/)).map(name => name.trim()).filter(Boolean);
   const saveNames = () => {
     const names = namesFromInput();
     try { localStorage.setItem(namesKey, JSON.stringify(names)); } catch {}
-    nameInputs.forEach(input => { input.value = names.join("\\n"); });
+    nameInputs.forEach(input => { input.value = names.join(String.fromCharCode(10)); });
     drawWheel(names);
     return names;
   };
@@ -247,7 +247,7 @@
     popover.hidden = false;
     document.querySelector(`[data-tool-open="${tool}"]`)?.setAttribute("aria-expanded", "true");
     if (tool === "wheel" || tool === "groups") {
-      const names = storedNames().join("\\n");
+      const names = storedNames().join(String.fromCharCode(10));
       nameInputs.forEach(input => { input.value = names; });
       if (tool === "wheel") drawWheel(storedNames());
       if (tool === "groups") popover.querySelector("[data-group-results]").replaceChildren();

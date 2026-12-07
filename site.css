@@ -348,3 +348,27 @@ body.is-presenting .tool-popover[data-active-tool="wheel"] ~ .lk-tool-toolbar { 
 .slide-note-area:focus{outline:3px solid var(--petrol);outline-offset:2px}
 
 @media(max-width:760px){.lk-tool-toolbar{width:calc(100vw - 24px);justify-content:center;flex-wrap:wrap}.lk-tool-button{min-width:0;flex:1 1 88px;padding:8px 9px}.wheel-stage{width:min(940px,84vw)}}
+
+/* Gemeinsame Präsentationsleiste wie in Deutsch 7, in der LK-Farbwelt */
+.presentation-controls {
+  z-index: 90; left: 50%; right: auto; bottom: 14px; transform: translateX(-50%);
+  flex-wrap: wrap; justify-content: center; gap: 7px; width: max-content;
+  max-width: calc(100vw - 24px); padding: 8px; border: 1px solid rgba(255,255,255,.2);
+  border-radius: 14px; background: rgba(18,59,59,.97); color: #fff;
+  box-shadow: 0 10px 32px rgba(12,35,35,.3); backdrop-filter: blur(12px);
+}
+.presentation-controls .slide-count { color: #fff; }
+.presentation-controls .tool-launch {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 42px; border: 1px solid #9dc9b7; border-radius: 8px; padding: 8px 11px;
+  background: transparent; color: #d7eee4; font: inherit; font-size: .82rem;
+  font-weight: 850; white-space: nowrap; cursor: pointer;
+}
+.presentation-controls .tool-launch:hover,
+.presentation-controls .tool-launch[aria-expanded="true"] { background: #d7eee4; color: #123b3b; }
+.presentation-controls .slide-button,
+.presentation-controls .menu-button { min-height: 42px; border: 1px solid #9dc9b7; border-radius: 8px; }
+@media(max-width:900px) {
+  .presentation-controls { width: calc(100vw - 20px); }
+  .presentation-controls .tool-launch { flex: 1 1 100px; }
+}

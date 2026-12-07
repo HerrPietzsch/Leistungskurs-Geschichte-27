@@ -269,78 +269,96 @@
       window.setTimeout(() => { button.textContent = original; }, 1400);
     });
   });
-  const play8BitTone = (audio, frequency, duration = 0.045, volume = 0.045) => {
-    try {
-      const oscillator = audio.createOscillator();
-      const gain = audio.createGain();
-      const start = audio.currentTime;
-      oscillator.type = "square";
-      oscillator.frequency.setValueAtTime(frequency, start);
-      gain.gain.setValueAtTime(volume, start);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
-      oscillator.connect(gain);
-      gain.connect(audio.destination);
-      oscillator.start(start);
-      oscillator.stop(start + duration);
-    } catch {}
-  };
-  const beginWheelSound = () => {
+  const createWheelAudio = () => {
     try {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return () => {};
+      if (!AudioContextClass) return null;
       const audio = new AudioContextClass();
       audio.resume?.().catch(() => {});
-      let delay = 46;
-      let elapsed = 0;
-      let tick = 0;
-      let active = true;
-      const timers = [];
-      const playTick = () => {
-        if (!active || elapsed >= 5000) return;
-        const notes = [740, 988, 784, 1175, 880];
-        play8BitTone(audio, notes[tick % notes.length], 0.038, 0.035);
-        tick += 1;
-        const nextDelay = delay;
-        elapsed += nextDelay;
-        delay = Math.min(delay * 1.2, 420);
-        timers.push(window.setTimeout(playTick, nextDelay));
+      const tone = (frequency, duration = 0.04, volume = 0.055, delay = 0) => {
+        try {
+          const oscillator = audio.createOscillator();
+          const gain = audio.createGain();
+          const start = audio.currentTime + delay;
+          oscillator.type = "square";
+          oscillator.frequency.setValueAtTime(frequency, start);
+          gain.gain.setValueAtTime(volume, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+          oscillator.connect(gain);
+          gain.connect(audio.destination);
+          oscillator.start(start);
+          oscillator.stop(start + duration);
+        } catch {}
       };
-      playTick();
-      return () => {
-        active = false;
-        timers.forEach(window.clearTimeout);
-        [523, 659, 784, 1047].forEach((frequency, index) => {
-          window.setTimeout(() => play8BitTone(audio, frequency, 0.12, 0.055), index * 110);
-        });
-        window.setTimeout(() => audio.close?.().catch(() => {}), 700);
+      return {
+        tick(progress, index) {
+          const pitch = Math.max(390, 1050 - progress * 560 + (index % 2) * 55);
+          tone(pitch, 0.032, 0.045);
+        },
+        winner() {
+          [784, 988, 1175, 1568].forEach((pitch, index) => tone(pitch, 0.12, 0.065, index * 0.1));
+          window.setTimeout(() => audio.close?.().catch(() => {}), 850);
+        },
+        close() { window.setTimeout(() => audio.close?.().catch(() => {}), 850); }
       };
-    } catch { return () => {}; }
+    } catch { return null; }
   };
 
   popover.querySelector("[data-wheel-spin]").addEventListener("click", event => {
+    const spinButton = event.currentTarget;
     const names = saveNames();
     if (wheelBusy) return;
-    if (!names.length) {
-      wheelResult.textContent = "Trage zuerst mindestens zwei Namen ein.";
+    if (names.length < 2) {
+      wheelResult.textContent = "Trage mindestens zwei Namen ein.";
       return;
     }
-    const slice = Math.PI * 2 / names.length;
+
     const winner = Math.floor(Math.random() * names.length);
-    const finishWheelSound = beginWheelSound();
-    const middle = -Math.PI / 2 + (winner + 0.5) * slice;
-    const desired = ((-middle * 180 / Math.PI) % 360 + 360) % 360;
-    const current = ((wheelRotation % 360) + 360) % 360;
-    wheelRotation += 360 * 6 + ((desired - current + 360) % 360);
+    const sliceDegrees = 360 / names.length;
+    const middleRadians = -Math.PI / 2 + (winner + 0.5) * (Math.PI * 2 / names.length);
+    const desiredRotation = ((-middleRadians * 180 / Math.PI) % 360 + 360) % 360;
+    const startRotation = wheelRotation;
+    const currentRotation = ((startRotation % 360) + 360) % 360;
+    const totalRotation = 360 * 7 + ((desiredRotation - currentRotation + 360) % 360);
+    const finalRotation = startRotation + totalRotation;
+    const pointerPhase = 90 % sliceDegrees;
+    let lastBoundary = Math.floor((startRotation - pointerPhase) / sliceDegrees);
+    let frameStart = null;
+    let tickIndex = 0;
+    const duration = 7200;
+    const sound = createWheelAudio();
+
     wheelBusy = true;
-    event.currentTarget.disabled = true;
-    wheel.style.transform = `rotate(${wheelRotation}deg)`;
+    spinButton.disabled = true;
     wheelResult.textContent = "Das Glücksrad dreht sich …";
-    window.setTimeout(() => {
-      finishWheelSound();
+
+    const animateSpin = timestamp => {
+      if (frameStart === null) frameStart = timestamp;
+      const progress = Math.min(1, (timestamp - frameStart) / duration);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      const angle = startRotation + totalRotation * eased;
+      wheel.style.transform = `rotate(${angle}deg)`;
+
+      const boundary = Math.floor((angle - pointerPhase) / sliceDegrees);
+      while (boundary > lastBoundary) {
+        sound?.tick(progress, tickIndex);
+        tickIndex += 1;
+        lastBoundary += 1;
+      }
+
+      if (progress < 1) {
+        window.requestAnimationFrame(animateSpin);
+        return;
+      }
+
+      wheelRotation = finalRotation;
+      sound?.winner();
       wheelBusy = false;
-      event.currentTarget.disabled = false;
+      spinButton.disabled = false;
       wheelResult.textContent = `Ausgewählt: ${names[winner]}`;
-    }, 5200);
+    };
+
+    window.requestAnimationFrame(animateSpin);
   });
 
   const groupResults = popover.querySelector("[data-group-results]");

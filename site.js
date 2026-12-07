@@ -70,34 +70,33 @@
 })();
 
 
-/* Werkzeuge für den Leistungskurs: Glücksrad, Timer, Uhr und Gruppengenerator */
+/* Präsentationswerkzeuge für den Leistungskurs */
 (() => {
   if (document.getElementById("lk-tool-toolbar")) return;
 
   document.body.insertAdjacentHTML("beforeend", `
     <section class="tool-popover" id="lk-tool-popover" aria-label="Kurswerkzeuge" hidden>
       <div class="tool-popover-head">
-        <div>
-          <p class="tool-eyebrow">Kurswerkzeuge</p>
-          <h2 data-tool-title>Glücksrad</h2>
-        </div>
+        <div><p class="tool-eyebrow">Kurswerkzeuge</p><h2 data-tool-title>Glücksrad</h2></div>
         <button class="tool-close" type="button" data-tool-close aria-label="Werkzeug schließen">×</button>
       </div>
 
-      <section class="tool-view" data-tool-view="wheel">
-        <label class="tool-label" for="lk-wheel-names">Namen – jeweils eine Person pro Zeile</label>
-        <textarea id="lk-wheel-names" data-name-input rows="4" placeholder="Namen hier eintragen"></textarea>
+      <section class="tool-view" data-tool-view="wheel" hidden>
         <div class="wheel-layout">
-          <div class="wheel-stage" aria-hidden="true">
-            <span class="wheel-pointer"></span>
-            <div class="wheel-disc" data-wheel-disc></div>
-            <span class="wheel-hub">LK</span>
+          <div class="wheel-stage">
+            <canvas class="wheel-canvas" data-wheel-canvas width="720" height="720" role="img" aria-label="Farbiges Glücksrad"></canvas>
+            <span class="wheel-pointer" aria-hidden="true"></span>
+            <span class="wheel-hub" aria-hidden="true">DREHEN</span>
           </div>
-          <p class="wheel-result" data-wheel-result aria-live="polite">Trage Namen ein und starte das Glücksrad.</p>
-        </div>
-        <div class="tool-actions">
-          <button class="tool-action tool-action-secondary" type="button" data-save-names>Namen speichern</button>
-          <button class="tool-action" type="button" data-wheel-spin>Glücksrad drehen</button>
+          <div class="wheel-controls">
+            <label class="tool-label" for="lk-wheel-names">Namen – jeweils eine Person pro Zeile</label>
+            <textarea id="lk-wheel-names" data-name-input rows="6" placeholder="Namen hier eintragen"></textarea>
+            <p class="wheel-result" data-wheel-result aria-live="polite">Trage Namen ein und starte das Glücksrad.</p>
+            <div class="tool-actions">
+              <button class="tool-action tool-action-secondary" type="button" data-save-names>Namen speichern</button>
+              <button class="tool-action" type="button" data-wheel-spin>Glücksrad drehen</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -113,11 +112,25 @@
         <p class="tool-status" data-timer-status aria-live="polite">Bereit</p>
       </section>
 
+      <section class="tool-view" data-tool-view="clock" hidden>
+        <div class="clock-display"><span>Es ist</span><time data-live-clock>--:--:--</time><span>Uhr</span></div>
+      </section>
+
       <section class="tool-view" data-tool-view="groups" hidden>
-        <label class="tool-label" for="lk-group-names">Namen – jeweils eine Person pro Zeile</label>
-        <textarea id="lk-group-names" data-name-input rows="4" placeholder="Namen hier eintragen"></textarea>
-        <label class="tool-label" for="lk-group-count">Anzahl der Gruppen</label>
-        <input id="lk-group-count" class="tool-number" data-group-count type="number" min="2" max="20" value="4">
+        <div class="groups-heading">
+          <p class="tool-eyebrow">Zufällige Einteilung</p>
+          <p class="groups-intro">Lass die Namen mischen und teile den Kurs neu ein.</p>
+        </div>
+        <div class="groups-controls">
+          <div>
+            <label class="tool-label" for="lk-group-names">Namen – jeweils eine Person pro Zeile</label>
+            <textarea id="lk-group-names" data-name-input rows="5" placeholder="Namen hier eintragen"></textarea>
+          </div>
+          <div class="groups-control-row">
+            <label class="tool-label" for="lk-group-count">Anzahl der Gruppen</label>
+            <input id="lk-group-count" class="tool-number" data-group-count type="number" min="2" max="20" value="4">
+          </div>
+        </div>
         <div class="tool-actions">
           <button class="tool-action tool-action-secondary" type="button" data-save-names>Namen speichern</button>
           <button class="tool-action" type="button" data-groups-generate>Gruppen bilden</button>
@@ -133,9 +146,9 @@
       <button class="lk-tool-button" type="button" data-tool-open="timer" aria-expanded="false">
         <span class="lk-tool-icon" aria-hidden="true">⏱</span><span>Timer</span>
       </button>
-      <div class="lk-tool-clock" aria-label="Aktuelle Uhrzeit">
-        <span class="lk-tool-icon" aria-hidden="true">◷</span><time data-live-clock>--:--:--</time>
-      </div>
+      <button class="lk-tool-button" type="button" data-tool-open="clock" aria-expanded="false">
+        <span class="lk-tool-icon" aria-hidden="true">◷</span><span>Uhr</span>
+      </button>
       <button class="lk-tool-button" type="button" data-tool-open="groups" aria-expanded="false">
         <span class="lk-tool-icon" aria-hidden="true">▦</span><span>Gruppen</span>
       </button>
@@ -144,10 +157,11 @@
 
   const popover = document.getElementById("lk-tool-popover");
   const title = popover.querySelector("[data-tool-title]");
-  const panelNames = { wheel: "Glücksrad", timer: "Timer", groups: "Gruppengenerator" };
+  const panelNames = { wheel: "Glücksrad", timer: "Timer", clock: "Uhr", groups: "Gruppengenerator" };
   const namesKey = "lk-geschichte-tool-names";
   const nameInputs = [...popover.querySelectorAll("[data-name-input]")];
-  const wheel = popover.querySelector("[data-wheel-disc]");
+  const wheel = popover.querySelector("[data-wheel-canvas]");
+  const wheelContext = wheel.getContext("2d");
   const wheelResult = popover.querySelector("[data-wheel-result]");
   let wheelRotation = 0;
   let wheelBusy = false;
@@ -159,45 +173,81 @@
     } catch { return []; }
   };
   const activeNameInput = () => nameInputs.find(input => !input.closest("[data-tool-view]").hidden) || nameInputs[0];
-  const namesFromInput = () => activeNameInput().value.split(/[\n,;]+/).map(name => name.trim()).filter(Boolean);
+  const namesFromInput = () => activeNameInput().value.split(/[\\n,;]+/).map(name => name.trim()).filter(Boolean);
   const saveNames = () => {
     const names = namesFromInput();
     try { localStorage.setItem(namesKey, JSON.stringify(names)); } catch {}
-    nameInputs.forEach(input => { input.value = names.join("\n"); });
+    nameInputs.forEach(input => { input.value = names.join("\\n"); });
     drawWheel(names);
     return names;
   };
   const drawWheel = (names = storedNames()) => {
-    const colors = ["#174b4b", "#c48d4b", "#486f82", "#9d5a4f", "#718c70", "#75658a", "#d0ad67", "#3d6471"];
+    const displayNames = names.length ? names : ["Name", "Name", "Name", "Name", "Name", "Name"];
+    const size = wheel.width;
+    const center = size / 2;
+    const radius = center - 12;
+    const slice = Math.PI * 2 / displayNames.length;
+    const palette = ["#f44336", "#ff9800", "#ffeb3b", "#39e600", "#3178ff", "#7717e8", "#fb3f83"];
+    wheelContext.clearRect(0, 0, size, size);
+    wheelContext.save();
+    wheelContext.translate(center, center);
+    displayNames.forEach((name, index) => {
+      const start = -Math.PI / 2 + index * slice;
+      const end = start + slice;
+      const middle = (start + end) / 2;
+      wheelContext.beginPath();
+      wheelContext.moveTo(0, 0);
+      wheelContext.arc(0, 0, radius, start, end);
+      wheelContext.closePath();
+      wheelContext.fillStyle = palette[index % palette.length];
+      wheelContext.fill();
+      wheelContext.strokeStyle = "rgba(255,255,255,.88)";
+      wheelContext.lineWidth = 3;
+      wheelContext.stroke();
+
+      wheelContext.save();
+      wheelContext.rotate(middle);
+      wheelContext.translate(radius * 0.66, 0);
+      const readableAngle = (middle + Math.PI * 2) % (Math.PI * 2);
+      if (readableAngle > Math.PI / 2 && readableAngle < Math.PI * 1.5) wheelContext.rotate(Math.PI);
+      const fontSize = Math.max(14, Math.min(25, 460 / displayNames.length));
+      wheelContext.font = `700 ${fontSize}px system-ui, sans-serif`;
+      wheelContext.textAlign = "center";
+      wheelContext.textBaseline = "middle";
+      wheelContext.fillStyle = "#132225";
+      const label = name.length > 22 ? `${name.slice(0, 20)}…` : name;
+      wheelContext.fillText(label, 0, 0, radius * 0.55);
+      wheelContext.restore();
+    });
+    wheelContext.beginPath();
+    wheelContext.arc(0, 0, radius * 0.13, 0, Math.PI * 2);
+    wheelContext.fillStyle = "#fff";
+    wheelContext.fill();
+    wheelContext.strokeStyle = "rgba(10,30,30,.18)";
+    wheelContext.lineWidth = 4;
+    wheelContext.stroke();
+    wheelContext.restore();
     wheelRotation = 0;
     wheel.style.transition = "none";
     wheel.style.transform = "rotate(0deg)";
-    if (!names.length) {
-      wheel.style.background = "conic-gradient(#e7efed 0 100%)";
-      return;
-    }
-    const slice = 100 / names.length;
-    const stops = names.map((_, index) => {
-      const start = index * slice;
-      const end = (index + 1) * slice;
-      return `${colors[index % colors.length]} ${start}% ${end}%`;
-    });
-    wheel.style.background = `conic-gradient(${stops.join(",")})`;
     requestAnimationFrame(() => { wheel.style.transition = ""; });
   };
 
+  const closeTool = () => {
+    popover.hidden = true;
+    document.querySelectorAll("[data-tool-open]").forEach(button => button.setAttribute("aria-expanded", "false"));
+  };
   const openTool = tool => {
     const isOpen = !popover.hidden && popover.dataset.activeTool === tool;
-    popover.hidden = isOpen;
-    document.querySelectorAll("[data-tool-open]").forEach(button => {
-      button.setAttribute("aria-expanded", String(!isOpen && button.dataset.toolOpen === tool));
-    });
+    closeTool();
     if (isOpen) return;
     popover.dataset.activeTool = tool;
     title.textContent = panelNames[tool];
     popover.querySelectorAll("[data-tool-view]").forEach(view => { view.hidden = view.dataset.toolView !== tool; });
+    popover.hidden = false;
+    document.querySelector(`[data-tool-open="${tool}"]`)?.setAttribute("aria-expanded", "true");
     if (tool === "wheel" || tool === "groups") {
-      const names = storedNames().join("\n");
+      const names = storedNames().join("\\n");
       nameInputs.forEach(input => { input.value = names; });
       if (tool === "wheel") drawWheel(storedNames());
       if (tool === "groups") popover.querySelector("[data-group-results]").replaceChildren();
@@ -207,13 +257,9 @@
   document.querySelectorAll("[data-tool-open]").forEach(button => {
     button.addEventListener("click", () => openTool(button.dataset.toolOpen));
   });
-  popover.querySelector("[data-tool-close]").addEventListener("click", () => {
-    popover.hidden = true;
-    document.querySelectorAll("[data-tool-open]").forEach(button => button.setAttribute("aria-expanded", "false"));
-  });
+  popover.querySelector("[data-tool-close]").addEventListener("click", closeTool);
   nameInputs.forEach(input => input.addEventListener("input", () => {
-    const names = namesFromInput();
-    if (popover.dataset.activeTool === "wheel") drawWheel(names);
+    if (popover.dataset.activeTool === "wheel") drawWheel(namesFromInput());
   }));
   popover.querySelectorAll("[data-save-names]").forEach(button => {
     button.addEventListener("click", () => {
@@ -230,11 +276,12 @@
       wheelResult.textContent = "Trage zuerst mindestens zwei Namen ein.";
       return;
     }
+    const slice = Math.PI * 2 / names.length;
     const winner = Math.floor(Math.random() * names.length);
-    const slice = 360 / names.length;
-    const desired = (360 - (winner + 0.5) * slice + 360) % 360;
+    const middle = -Math.PI / 2 + (winner + 0.5) * slice;
+    const desired = ((-middle * 180 / Math.PI) % 360 + 360) % 360;
     const current = ((wheelRotation % 360) + 360) % 360;
-    wheelRotation += 1800 + ((desired - current + 360) % 360);
+    wheelRotation += 360 * 6 + ((desired - current + 360) % 360);
     wheelBusy = true;
     event.currentTarget.disabled = true;
     wheel.style.transform = `rotate(${wheelRotation}deg)`;
@@ -243,7 +290,7 @@
       wheelBusy = false;
       event.currentTarget.disabled = false;
       wheelResult.textContent = `Ausgewählt: ${names[winner]}`;
-    }, 3300);
+    }, 5200);
   });
 
   const groupResults = popover.querySelector("[data-group-results]");
@@ -261,19 +308,27 @@
     const desiredGroups = Math.max(2, Math.min(Number(popover.querySelector("[data-group-count]").value) || 2, shuffled.length));
     const groups = Array.from({ length: desiredGroups }, () => []);
     shuffled.forEach((name, index) => groups[index % desiredGroups].push(name));
-    const list = document.createElement("ol");
-    list.className = "group-list";
+    const cards = document.createElement("div");
+    cards.className = "group-cards";
     groups.forEach((group, index) => {
-      const item = document.createElement("li");
-      const heading = document.createElement("strong");
-      heading.textContent = `Gruppe ${index + 1}: `;
-      item.append(heading, document.createTextNode(group.join(", ")));
-      list.append(item);
+      const card = document.createElement("article");
+      card.className = "group-card";
+      card.style.setProperty("--card-delay", `${index * 110}ms`);
+      const heading = document.createElement("h3");
+      heading.textContent = `Gruppe ${index + 1}`;
+      const members = document.createElement("ul");
+      group.forEach(name => {
+        const member = document.createElement("li");
+        member.textContent = name;
+        members.append(member);
+      });
+      card.append(heading, members);
+      cards.append(card);
     });
-    groupResults.replaceChildren(list);
+    groupResults.replaceChildren(cards);
   });
 
-  const clock = document.querySelector("[data-live-clock]");
+  const clock = popover.querySelector("[data-live-clock]");
   const updateClock = () => {
     clock.textContent = new Intl.DateTimeFormat("de-DE", {
       hour: "2-digit", minute: "2-digit", second: "2-digit"
@@ -348,10 +403,13 @@
     updateTimer();
   });
 
+  document.querySelectorAll("[data-present-start], [data-present-stop]").forEach(button => {
+    button.addEventListener("click", closeTool);
+  });
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.body.classList.contains("is-presenting")) closeTool();
+  });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !popover.hidden) {
-      popover.hidden = true;
-      document.querySelectorAll("[data-tool-open]").forEach(button => button.setAttribute("aria-expanded", "false"));
-    }
+    if (event.key === "Escape" && !popover.hidden) closeTool();
   });
 })();

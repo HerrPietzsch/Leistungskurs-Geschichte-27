@@ -661,3 +661,21 @@ body.is-presenting .lesson-step:nth-of-type(even) .panel { color: #203524; }
   body.is-presenting .lesson-step .task-content,
   body.is-presenting .lesson-step .task-list { font-size: clamp(1.05rem, 4vw, 1.3rem); }
 }
+
+/* Font fallback with the same geometric, sans-serif character as the reference */
+h1, h2, h3, .topbar-title, .card h2, .card h3,
+.hero h1, .page-hero h1, .section-heading h2 {
+  font-family: "DM Sans", Aptos, "Segoe UI", Arial, sans-serif !important;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+body.is-presenting .lesson-step h2,
+body.is-presenting .lesson-step h3 {
+  font-family: "DM Sans", Aptos, "Segoe UI", Arial, sans-serif !important;
+  font-weight: 800;
+}
+.hero-image::before {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 42px, rgba(246,248,241,.14) 43px 44px),
+    repeating-linear-gradient(90deg, transparent 0 42px, rgba(246,248,241,.14) 43px 44px);
+}

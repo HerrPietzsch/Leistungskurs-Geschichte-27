@@ -340,3 +340,6 @@ body.is-presenting .tool-popover[data-active-tool="wheel"] ~ .lk-tool-toolbar { 
   }
   .tool-popover[data-active-tool="wheel"] .wheel-controls textarea { min-height: 82px; }
 }
+
+/* Beim Schließen muss der ausgeblendete Zustand Vorrang vor dem Vollbildlayout haben. */
+.tool-popover[data-active-tool="wheel"][hidden] { display: none; }

@@ -116,6 +116,14 @@
         <div class="clock-display"><span>Es ist</span><time data-live-clock>--:--:--</time><span>Uhr</span></div>
       </section>
 
+      <section class="tool-view notes-view" data-tool-view="notes" hidden>
+        <p class="tool-eyebrow" data-note-slide-title>Notizen zur aktuellen Folie</p>
+        <label class="tool-label" for="lk-slide-notes">Gedanken, Fragen und Textbelege</label>
+        <textarea id="lk-slide-notes" class="slide-note-area" data-slide-notes rows="8" placeholder="Notizen zu dieser Folie …"></textarea>
+        <div class="tool-actions"><button class="tool-action tool-action-secondary" type="button" data-clear-slide-notes>Notizen löschen</button></div>
+        <p class="tool-status" data-note-status aria-live="polite">Wird in diesem Browser gespeichert.</p>
+      </section>
+
       <section class="tool-view" data-tool-view="groups" hidden>
         <div class="groups-heading">
           <p class="tool-eyebrow">Zufällige Einteilung</p>
@@ -152,12 +160,15 @@
       <button class="lk-tool-button" type="button" data-tool-open="groups" aria-expanded="false">
         <span class="lk-tool-icon" aria-hidden="true">▦</span><span>Gruppen</span>
       </button>
+      <button class="lk-tool-button" type="button" data-tool-open="notes" aria-expanded="false">
+        <span class="lk-tool-icon" aria-hidden="true">✎</span><span>Notizen</span>
+      </button>
     </nav>
   `);
 
   const popover = document.getElementById("lk-tool-popover");
   const title = popover.querySelector("[data-tool-title]");
-  const panelNames = { wheel: "Glücksrad", timer: "Timer", clock: "Uhr", groups: "Gruppengenerator" };
+  const panelNames = { wheel: "Glücksrad", timer: "Timer", clock: "Uhr", groups: "Gruppengenerator", notes: "Foliennotizen" };
   const namesKey = "lk-geschichte-tool-names";
   const nameInputs = [...popover.querySelectorAll("[data-name-input]")];
   const wheel = popover.querySelector("[data-wheel-canvas]");
@@ -246,6 +257,15 @@
     popover.querySelectorAll("[data-tool-view]").forEach(view => { view.hidden = view.dataset.toolView !== tool; });
     popover.hidden = false;
     document.querySelector(`[data-tool-open="${tool}"]`)?.setAttribute("aria-expanded", "true");
+    if (tool === "notes") {
+      const area = popover.querySelector("[data-slide-notes]");
+      const activeSlide = slides.find(slide => slide.classList.contains("active"));
+      const slideIndex = Math.max(0, slides.indexOf(activeSlide));
+      const key = "lk-geschichte-notizen:" + location.pathname + ":" + slideIndex;
+      popover.querySelector("[data-note-slide-title]").textContent = activeSlide?.querySelector("h1,h2,h3")?.textContent.trim() || ("Folie " + (slideIndex + 1));
+      try { area.value = localStorage.getItem(key) || ""; } catch { area.value = ""; }
+      area.dataset.noteKey = key;
+    }
     if (tool === "wheel" || tool === "groups") {
       const names = storedNames().join(String.fromCharCode(10));
       nameInputs.forEach(input => { input.value = names; });
@@ -253,6 +273,18 @@
       if (tool === "groups") popover.querySelector("[data-group-results]").replaceChildren();
     }
   };
+
+  const noteArea = popover.querySelector("[data-slide-notes]");
+  const noteStatus = popover.querySelector("[data-note-status]");
+  noteArea.addEventListener("input", () => {
+    try { localStorage.setItem(noteArea.dataset.noteKey, noteArea.value); noteStatus.textContent = "Notizen gespeichert."; }
+    catch { noteStatus.textContent = "Speichern ist in diesem Browser nicht verfügbar."; }
+  });
+  popover.querySelector("[data-clear-slide-notes]").addEventListener("click", () => {
+    noteArea.value = "";
+    try { localStorage.removeItem(noteArea.dataset.noteKey); noteStatus.textContent = "Notizen gelöscht."; }
+    catch { noteStatus.textContent = "Notizen konnten nicht gelöscht werden."; }
+  });
 
   document.querySelectorAll("[data-tool-open]").forEach(button => {
     button.addEventListener("click", () => openTool(button.dataset.toolOpen));

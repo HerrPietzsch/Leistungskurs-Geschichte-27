@@ -72,7 +72,7 @@
 
 /* Präsentationswerkzeuge für den Leistungskurs */
 (() => {
-  if (document.getElementById("lk-tool-toolbar")) return;
+  if (document.getElementById("lk-tool-popover")) return;
 
   document.body.insertAdjacentHTML("beforeend", `
     <section class="tool-popover" id="lk-tool-popover" aria-label="Kurswerkzeuge" hidden>
@@ -147,23 +147,6 @@
       </section>
     </section>
 
-    <nav class="lk-tool-toolbar" id="lk-tool-toolbar" aria-label="Unterrichtswerkzeuge">
-      <button class="lk-tool-button" type="button" data-tool-open="wheel" aria-expanded="false">
-        <span class="lk-tool-icon" aria-hidden="true">◉</span><span>Glücksrad</span>
-      </button>
-      <button class="lk-tool-button" type="button" data-tool-open="timer" aria-expanded="false">
-        <span class="lk-tool-icon" aria-hidden="true">⏱</span><span>Timer</span>
-      </button>
-      <button class="lk-tool-button" type="button" data-tool-open="clock" aria-expanded="false">
-        <span class="lk-tool-icon" aria-hidden="true">◷</span><span>Uhr</span>
-      </button>
-      <button class="lk-tool-button" type="button" data-tool-open="groups" aria-expanded="false">
-        <span class="lk-tool-icon" aria-hidden="true">▦</span><span>Gruppen</span>
-      </button>
-      <button class="lk-tool-button" type="button" data-tool-open="notes" aria-expanded="false">
-        <span class="lk-tool-icon" aria-hidden="true">✎</span><span>Notizen</span>
-      </button>
-    </nav>
   `);
 
   const popover = document.getElementById("lk-tool-popover");
@@ -284,6 +267,26 @@
     noteArea.value = "";
     try { localStorage.removeItem(noteArea.dataset.noteKey); noteStatus.textContent = "Notizen gelöscht."; }
     catch { noteStatus.textContent = "Notizen konnten nicht gelöscht werden."; }
+  });
+
+  const presentationControls = document.querySelector("[data-present-controls]");
+  const stopButton = presentationControls?.querySelector("[data-present-stop]");
+  const toolbarTools = [
+    { tool: "wheel", label: "Glücksrad", icon: "◉" },
+    { tool: "timer", label: "Timer", icon: "⏱" },
+    { tool: "clock", label: "Uhr", icon: "◷" },
+    { tool: "groups", label: "Gruppen", icon: "▦" },
+    { tool: "notes", label: "Notizen", icon: "✎" }
+  ];
+  toolbarTools.forEach(item => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "tool-launch";
+    button.dataset.toolOpen = item.tool;
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", item.label);
+    button.innerHTML = '<span aria-hidden="true">' + item.icon + '</span><span>' + item.label + '</span>';
+    presentationControls?.insertBefore(button, stopButton || null);
   });
 
   document.querySelectorAll("[data-tool-open]").forEach(button => {

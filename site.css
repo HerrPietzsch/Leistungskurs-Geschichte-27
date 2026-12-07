@@ -679,3 +679,69 @@ body.is-presenting .lesson-step h3 {
     repeating-linear-gradient(0deg, transparent 0 42px, rgba(246,248,241,.14) 43px 44px),
     repeating-linear-gradient(90deg, transparent 0 42px, rgba(246,248,241,.14) 43px 44px);
 }
+
+/* Farbkontrast und untere Dockleiste der Präsentation */
+body.is-presenting .lesson-step:nth-of-type(even) > p,
+body.is-presenting .lesson-step:nth-of-type(even) .task-list,
+body.is-presenting .lesson-step:nth-of-type(even) .task-list li,
+body.is-presenting .lesson-step:nth-of-type(even) .source-note {
+  color: #f7f8f2 !important;
+}
+body.is-presenting .lesson-step:nth-of-type(even) .material-panel {
+  background: rgba(255,255,255,.12);
+  color: #f7f8f2 !important;
+}
+body.is-presenting .lesson-step:nth-of-type(even) .material-panel p,
+body.is-presenting .lesson-step:nth-of-type(even) .material-panel li,
+body.is-presenting .lesson-step:nth-of-type(even) .material-panel strong,
+body.is-presenting .lesson-step:nth-of-type(even) .material-panel em {
+  color: #f7f8f2 !important;
+}
+body.is-presenting .lesson-step:nth-of-type(even) .material-panel h3 {
+  color: #ead9a9 !important;
+}
+body.is-presenting .lesson-step:nth-of-type(even) .material-panel a,
+body.is-presenting .lesson-step:nth-of-type(even) > p a {
+  color: #f0d99c !important;
+  text-decoration-thickness: .09em;
+  text-underline-offset: .16em;
+}
+.lk-tool-toolbar {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: none;
+  justify-content: center;
+  width: 100vw;
+  max-width: none;
+  padding: 8px clamp(12px, 3vw, 42px);
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 0;
+  box-shadow: 0 -8px 26px rgba(12,35,35,.24);
+}
+.lk-tool-button { min-width: 140px; }
+body.is-presenting .presentation-controls { bottom: 78px; }
+.presentation-progress { bottom: 66px; }
+.tool-popover { bottom: 72px; }
+body.is-presenting { padding-bottom: 76px; }
+@media (max-width: 760px) {
+  .lk-tool-toolbar {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    transform: none;
+    width: 100vw;
+    max-width: none;
+    padding: 6px 8px;
+    border-radius: 0;
+  }
+  .lk-tool-button {
+    min-width: 0;
+    padding: 7px 3px;
+  }
+  .tool-popover { bottom: 70px; }
+  body.is-presenting .presentation-controls { bottom: 72px; }
+  .presentation-progress { bottom: 64px; }
+}

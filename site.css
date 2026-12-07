@@ -745,3 +745,105 @@ body.is-presenting { padding-bottom: 76px; }
   body.is-presenting .presentation-controls { bottom: 72px; }
   .presentation-progress { bottom: 64px; }
 }
+
+/* Quellenhinweise auf dunklen Folien sowie Links auf weißen Quellkarten */
+body.is-presenting .lesson-step:nth-of-type(even) .source-note {
+  padding: clamp(14px, 1.6vw, 22px);
+  border-left: 5px solid #d6bd80;
+  border-radius: 0 12px 12px 0;
+  background: rgba(12,35,17,.62) !important;
+  color: #f7f8f2 !important;
+}
+body.is-presenting .lesson-step:nth-of-type(even) .source-card p,
+body.is-presenting .lesson-step:nth-of-type(even) .image-pair figcaption {
+  color: #233428 !important;
+}
+body.is-presenting .lesson-step:nth-of-type(even) .source-card a,
+body.is-presenting .lesson-step:nth-of-type(even) .image-pair figcaption a {
+  color: #20532b !important;
+  font-weight: 700;
+  text-decoration-thickness: .09em;
+  text-underline-offset: .15em;
+}
+
+/* Die Navigations- und Werkzeugknöpfe sitzen gemeinsam in der unteren Dockleiste. */
+.presentation-controls {
+  position: fixed;
+  z-index: 90;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: none;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, .7vw, 12px);
+  width: 100vw;
+  max-width: 100vw;
+  padding: 8px clamp(8px, 2vw, 28px);
+  border: 0;
+  border-top: 1px solid rgba(255,255,255,.2);
+  border-radius: 0;
+  background: rgba(23,56,29,.99);
+  color: #f7f8f2;
+  box-shadow: 0 -8px 26px rgba(12,35,35,.25);
+}
+.presentation-controls .slide-count { color: #f7f8f2; }
+.presentation-controls .slide-button {
+  flex: 0 0 auto;
+  border: 1px solid #d8e5d7;
+  background: #e9f0e5;
+  color: #17381d;
+}
+.presentation-controls .menu-button {
+  flex: 0 0 auto;
+  border: 1px solid rgba(245,248,242,.68);
+  background: transparent;
+  color: #fff;
+}
+.presentation-controls .tool-launch {
+  flex: 0 1 auto;
+  min-width: 112px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid rgba(235,243,232,.55);
+  border-radius: 9px;
+  background: rgba(255,255,255,.08);
+  color: #f7f8f2;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 750;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.presentation-controls .tool-launch:hover,
+.presentation-controls .tool-launch[aria-expanded="true"] {
+  border-color: #e2cf9d;
+  background: #e2cf9d;
+  color: #17381d;
+}
+body.is-presenting .presentation-controls { bottom: 0; }
+body.is-presenting .presentation-progress { bottom: 64px; }
+body.is-presenting .tool-popover { bottom: 72px; }
+body.is-presenting:has(.tool-popover[data-active-tool="wheel"]:not([hidden])) .presentation-controls {
+  display: none;
+}
+@media (max-width: 900px) {
+  .presentation-controls {
+    flex-wrap: wrap;
+    width: 100vw;
+    max-width: 100vw;
+    padding: 6px 8px;
+    gap: 5px;
+  }
+  .presentation-controls .tool-launch {
+    flex: 1 1 90px;
+    min-width: 0;
+    padding: 7px 8px;
+    font-size: .74rem;
+  }
+  .presentation-controls .slide-count { min-width: 52px; }
+  body.is-presenting .presentation-controls { bottom: 0; }
+  body.is-presenting .presentation-progress { bottom: 62px; }
+}

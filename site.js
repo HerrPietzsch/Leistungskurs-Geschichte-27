@@ -158,7 +158,8 @@
       return Array.isArray(value) ? value.filter(name => typeof name === "string") : [];
     } catch { return []; }
   };
-  const namesFromInput = () => nameInputs[0].value.split(/[\n,;]+/).map(name => name.trim()).filter(Boolean);
+  const activeNameInput = () => nameInputs.find(input => !input.closest("[data-tool-view]").hidden) || nameInputs[0];
+  const namesFromInput = () => activeNameInput().value.split(/[\n,;]+/).map(name => name.trim()).filter(Boolean);
   const saveNames = () => {
     const names = namesFromInput();
     try { localStorage.setItem(namesKey, JSON.stringify(names)); } catch {}

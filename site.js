@@ -269,6 +269,54 @@
       window.setTimeout(() => { button.textContent = original; }, 1400);
     });
   });
+  const play8BitTone = (audio, frequency, duration = 0.045, volume = 0.045) => {
+    try {
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      const start = audio.currentTime;
+      oscillator.type = "square";
+      oscillator.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(volume, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+      oscillator.start(start);
+      oscillator.stop(start + duration);
+    } catch {}
+  };
+  const beginWheelSound = () => {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return () => {};
+      const audio = new AudioContextClass();
+      audio.resume?.().catch(() => {});
+      let delay = 46;
+      let elapsed = 0;
+      let tick = 0;
+      let active = true;
+      const timers = [];
+      const playTick = () => {
+        if (!active || elapsed >= 5000) return;
+        const notes = [740, 988, 784, 1175, 880];
+        play8BitTone(audio, notes[tick % notes.length], 0.038, 0.035);
+        tick += 1;
+        const nextDelay = delay;
+        elapsed += nextDelay;
+        delay = Math.min(delay * 1.2, 420);
+        timers.push(window.setTimeout(playTick, nextDelay));
+      };
+      playTick();
+      return () => {
+        active = false;
+        timers.forEach(window.clearTimeout);
+        [523, 659, 784, 1047].forEach((frequency, index) => {
+          window.setTimeout(() => play8BitTone(audio, frequency, 0.12, 0.055), index * 110);
+        });
+        window.setTimeout(() => audio.close?.().catch(() => {}), 700);
+      };
+    } catch { return () => {}; }
+  };
+
   popover.querySelector("[data-wheel-spin]").addEventListener("click", event => {
     const names = saveNames();
     if (wheelBusy) return;
@@ -278,6 +326,7 @@
     }
     const slice = Math.PI * 2 / names.length;
     const winner = Math.floor(Math.random() * names.length);
+    const finishWheelSound = beginWheelSound();
     const middle = -Math.PI / 2 + (winner + 0.5) * slice;
     const desired = ((-middle * 180 / Math.PI) % 360 + 360) % 360;
     const current = ((wheelRotation % 360) + 360) % 360;
@@ -287,6 +336,7 @@
     wheel.style.transform = `rotate(${wheelRotation}deg)`;
     wheelResult.textContent = "Das Glücksrad dreht sich …";
     window.setTimeout(() => {
+      finishWheelSound();
       wheelBusy = false;
       event.currentTarget.disabled = false;
       wheelResult.textContent = `Ausgewählt: ${names[winner]}`;

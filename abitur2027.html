@@ -7,6 +7,15 @@
   <title>Abitur 2027 · Leistungskurs Geschichte</title>
   <link rel="stylesheet" href="site.css?v=20261207-canva-redesign-4">
   <script src="site.js?v=20261207-toolbar-7" defer></script>
+  <style>
+    .abitur-page { width: min(1920px, calc(100% - 32px)); }
+    .abitur-page .panel { padding: clamp(14px, 1.8vw, 28px); }
+    .abitur-page .tool-board-embed iframe { height: min(88vh, 1050px) !important; min-height: 760px; }
+    @media (max-width: 760px) {
+      .abitur-page { width: calc(100% - 20px); }
+      .abitur-page .tool-board-embed iframe { height: 82vh !important; min-height: 680px; }
+    }
+  </style>
 </head>
 <body>
   <div class="topbar">
@@ -24,7 +33,7 @@
     <a href="lexikon.html">Lexikon</a>
     <p class="sidebar-note">Abiturvorbereitung · Jahrgang 2027</p>
   </nav>
-  <main class="page page-narrow">
+  <main class="page abitur-page">
     <nav class="crumbs" aria-label="Brotkrumennavigation">
       <a href="index.html">Kursübersicht</a><span>›</span><span>Abitur 2027</span>
     </nav>
@@ -44,7 +53,7 @@
           title="Eigene Pinnwand für offene Fragen zum Abitur 2027"
           src="https://herrpietzsch.github.io/Unterrichtstools/pinnwand.html?board=abitur2027"
           loading="lazy"
-          style="width:100%;height:760px;border:0;display:block">
+          style="width:100%;height:min(88vh, 1050px);min-height:760px;border:0;display:block">
         </iframe>
       </div>
     </section>

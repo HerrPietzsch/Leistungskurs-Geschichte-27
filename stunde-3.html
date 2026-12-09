@@ -21,6 +21,33 @@
     .term-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}
     .term-grid div{padding:1rem;border-radius:.8rem;background:var(--petrol-soft)}
     .term-grid strong{color:var(--petrol-deep)}
+
+    .table-instructions { margin: .4rem 0 .25rem; color: var(--muted); }
+    .comparison-save-status { min-height: 1.4em; margin: .15rem 0 .6rem; color: var(--muted); font-size: .88rem; }
+    .comparison-save-status[data-state="saved"] { color: #176b48; }
+    .comparison-save-status[data-state="error"] { color: #a32d25; }
+    .comparison-wrap { overflow-x: auto; }
+    .comparison-wrap .live-comparison { min-width: 760px; table-layout: fixed; }
+    .comparison-wrap .live-comparison th:first-child { width: 29%; }
+    .comparison-wrap .live-comparison th:not(:first-child) { width: 35.5%; }
+    .comparison-wrap .live-comparison tbody th { background: #f7f8f5; font-weight: 650; }
+    .comparison-wrap .live-comparison td { padding: .45rem; }
+    .shared-cell {
+      display: block;
+      width: 100%;
+      min-height: 108px;
+      padding: .7rem;
+      resize: vertical;
+      border: 1px solid transparent;
+      border-radius: .65rem;
+      background: rgba(255,255,255,.82);
+      color: var(--ink);
+      font: inherit;
+      line-height: 1.45;
+    }
+    .shared-cell:hover { border-color: rgba(23,75,75,.22); }
+    .shared-cell:focus { outline: 3px solid rgba(23,75,75,.22); border-color: var(--petrol); background: #fff; }
+    .shared-cell::placeholder { color: #71817d; opacity: .8; }
     .comparison-wrap{overflow-x:auto}
     .comparison-wrap table{width:100%;border-collapse:collapse}
     .comparison-wrap th,.comparison-wrap td{padding:.75rem;border:1px solid var(--line);text-align:left;vertical-align:top}
@@ -127,14 +154,16 @@
     <section class="lesson-step">
       <h2>Austausch in gemischten Gruppen</h2>
       <p>Finde dich mit Expertinnen und Experten der jeweils anderen Bildquelle zusammen. Übertragt eure Beobachtungen in das Vergleichsraster.</p>
+      <p class="table-instructions">Trage die Ergebnisse direkt in die Spalte deiner Expertengruppe ein. Die Einträge werden automatisch gespeichert und sind für den gesamten Kurs sichtbar.</p>
+      <p id="comparison-save-status" class="comparison-save-status" role="status" aria-live="polite">Vergleichstabelle wird geladen …</p>
       <div class="comparison-wrap">
-        <table>
-          <thead><tr><th>Kriterium</th><th>M1 · David</th><th>M2 · Delaroche</th></tr></thead>
+        <table class="live-comparison">
+          <thead><tr><th scope="col">Kriterium</th><th scope="col">M1 · David</th><th scope="col">M2 · Delaroche</th></tr></thead>
           <tbody>
-            <tr><td>Napoleonbild</td><td></td><td></td></tr>
-            <tr><td>Bildbeleg und Gestaltung</td><td></td><td></td></tr>
-            <tr><td>Identitätsangebot</td><td></td><td></td></tr>
-            <tr><td>Was bleibt im Hintergrund?</td><td></td><td></td></tr>
+            <tr><th scope="row">Napoleonbild</th><td><textarea class="shared-cell" data-cell="m1_napoleonbild" aria-label="M1 David – Napoleonbild" maxlength="1200" placeholder="Ergebnis der Expertengruppe …"></textarea></td><td><textarea class="shared-cell" data-cell="m2_napoleonbild" aria-label="M2 Delaroche – Napoleonbild" maxlength="1200" placeholder="Ergebnis der Expertengruppe …"></textarea></td></tr>
+            <tr><th scope="row">Bildbeleg und Gestaltung</th><td><textarea class="shared-cell" data-cell="m1_bildbeleg" aria-label="M1 David – Bildbeleg und Gestaltung" maxlength="1200" placeholder="Bilddetails und Wirkung …"></textarea></td><td><textarea class="shared-cell" data-cell="m2_bildbeleg" aria-label="M2 Delaroche – Bildbeleg und Gestaltung" maxlength="1200" placeholder="Bilddetails und Wirkung …"></textarea></td></tr>
+            <tr><th scope="row">Identitätsangebot</th><td><textarea class="shared-cell" data-cell="m1_identitaet" aria-label="M1 David – Identitätsangebot" maxlength="1200" placeholder="Welches Geschichts- und Identitätsbild wird vermittelt? …"></textarea></td><td><textarea class="shared-cell" data-cell="m2_identitaet" aria-label="M2 Delaroche – Identitätsangebot" maxlength="1200" placeholder="Welches Geschichts- und Identitätsbild wird vermittelt? …"></textarea></td></tr>
+            <tr><th scope="row">Was bleibt im Hintergrund?</th><td><textarea class="shared-cell" data-cell="m1_hintergrund" aria-label="M1 David – Was bleibt im Hintergrund?" maxlength="1200" placeholder="Auslassungen und blinde Flecken …"></textarea></td><td><textarea class="shared-cell" data-cell="m2_hintergrund" aria-label="M2 Delaroche – Was bleibt im Hintergrund?" maxlength="1200" placeholder="Auslassungen und blinde Flecken …"></textarea></td></tr>
           </tbody>
         </table>
       </div>
@@ -219,5 +248,94 @@
     <button class="menu-button" type="button" data-present-stop>Beenden</button>
   </div>
   <div class="presentation-progress" data-progress hidden aria-hidden="true"><span data-progress-fill></span></div>
-</body>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const supabase = createClient(
+      "https://pcjjvjrywejuezcjhcku.supabase.co",
+      "sb_publishable_9lt0h_j7WNuQWae5C8b2bA_xKnHLItc"
+    );
+    const boardId = "napoleonbild-vergleich-2026-12-11";
+    const cellPrefix = "__NAPOLEON_TABLE_CELL_V1__:";
+    const cells = [...document.querySelectorAll(".shared-cell[data-cell]")];
+    const status = document.getElementById("comparison-save-status");
+    const saveTimers = new Map();
+    const pending = new Set();
+
+    function setStatus(message, state = "") {
+      status.textContent = message;
+      status.dataset.state = state;
+    }
+
+    async function loadCells() {
+      const { data, error } = await supabase
+        .from("board_posts")
+        .select("content, created_at")
+        .eq("board_id", boardId)
+        .order("created_at", { ascending: false })
+        .limit(1000);
+
+      if (error) {
+        setStatus("Die Tabelle konnte nicht geladen werden. Bitte melde dich bei der Lehrkraft.", "error");
+        return;
+      }
+
+      const latest = new Map();
+      for (const row of data || []) {
+        if (!row.content.startsWith(cellPrefix)) continue;
+        const split = row.content.indexOf("\n", cellPrefix.length);
+        if (split < 0) continue;
+        const key = row.content.slice(cellPrefix.length, split);
+        if (!latest.has(key)) latest.set(key, row.content.slice(split + 1));
+      }
+
+      for (const field of cells) {
+        if (pending.has(field.dataset.cell) || document.activeElement === field) continue;
+        field.value = latest.get(field.dataset.cell) || "";
+      }
+      setStatus("Alle Einträge sind für den Kurs sichtbar.", "saved");
+    }
+
+    async function saveCell(field) {
+      const key = field.dataset.cell;
+      pending.add(key);
+      setStatus("Änderung wird gespeichert …");
+      const { error } = await supabase.from("board_posts").insert({
+        board_id: boardId,
+        content: cellPrefix + key + "\n" + field.value
+      });
+
+      if (error) {
+        pending.delete(key);
+        setStatus("Speichern fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.", "error");
+        return;
+      }
+
+      pending.delete(key);
+      setStatus("Gespeichert · für den Kurs sichtbar", "saved");
+      await loadCells();
+    }
+
+    for (const field of cells) {
+      field.addEventListener("input", () => {
+        pending.add(field.dataset.cell);
+        setStatus("Änderung wird gespeichert …");
+        window.clearTimeout(saveTimers.get(field.dataset.cell));
+        saveTimers.set(field.dataset.cell, window.setTimeout(() => saveCell(field), 650));
+      });
+    }
+
+    await loadCells();
+    supabase
+      .channel("napoleon-table-" + boardId)
+      .on("postgres_changes", {
+        event: "INSERT",
+        schema: "public",
+        table: "board_posts",
+        filter: "board_id=eq." + boardId
+      }, () => loadCells())
+      .subscribe();
+  </script>
+\n</body>
 </html>

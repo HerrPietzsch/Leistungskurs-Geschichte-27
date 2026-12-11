@@ -53,6 +53,14 @@
     .comparison-wrap th,.comparison-wrap td{padding:.75rem;border:1px solid var(--line);text-align:left;vertical-align:top}
     .comparison-wrap th{background:var(--petrol-soft)}
     .source-note{padding:1rem;border-left:4px solid #b28c55;background:var(--sand-light);border-radius:0 .8rem .8rem 0}
+    .live-board-intro{margin:.75rem 0;color:var(--muted)}
+    .map-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem;margin:1.2rem 0}
+    .map-node{position:relative;padding:.9rem;border:1px solid rgba(23,75,75,.18);border-radius:.85rem;background:#fff;box-shadow:0 6px 20px rgba(23,75,75,.06)}
+    .map-node:not(:last-child)::after{content:"→";position:absolute;right:-1.22rem;top:50%;transform:translate(50%,-50%);z-index:2;color:#b28c55;font-size:1.5rem;font-weight:800}
+    .map-node h3{margin:.1rem 0 .45rem;color:var(--petrol-deep);font-size:1rem}
+    .map-node .shared-cell{min-height:120px;background:var(--petrol-soft)}
+    @media(max-width:900px){.map-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.map-node:nth-child(2)::after{display:none}}
+    @media(max-width:560px){.map-flow{grid-template-columns:1fr}.map-node::after{display:none!important}}
     @media(max-width:760px){.image-pair,.source-grid,.term-grid{grid-template-columns:1fr}}
   </style>
 </head>
@@ -168,6 +176,21 @@
         <li>Fasse mit deiner Gruppe zwei Errungenschaften und einen ungelösten Konflikt der Französischen Revolution zusammen. Bereitet daraus einen Kurzinput von höchstens 60 Sekunden vor. (PA. 4 Min.)</li>
         <li>Präsentiert eure Kernaussagen. Ordnet sie gemeinsam den Begriffen „Errungenschaft“ und „Konflikt“ zu. (UG. 4 Min.)</li>
       </ol>
+      <div data-shared-board="revolutions-erbe-2026-12-11">
+        <h3>Gemeinsames Tafelbild · Das Erbe der Revolution</h3>
+        <p class="live-board-intro">Die Lehrkraft bündelt die Kurzinputs in der Projektion. Pro Spalte schreibt eine vereinbarte Person die gemeinsam formulierten Stichworte mit.</p>
+        <p class="comparison-save-status" role="status" aria-live="polite">Tafelbild wird geladen …</p>
+        <div class="comparison-wrap">
+          <table class="live-comparison">
+            <thead><tr><th scope="col">Errungenschaften</th><th scope="col">Ungelöste Konflikte</th><th scope="col">Napoleons Umgang damit</th></tr></thead>
+            <tbody><tr>
+              <td><textarea class="shared-cell" data-board="revolutions-erbe-2026-12-11" data-cell="errungenschaften" aria-label="Errungenschaften der Französischen Revolution" maxlength="1600" placeholder="Gemeinsam formulierte Stichworte …"></textarea></td>
+              <td><textarea class="shared-cell" data-board="revolutions-erbe-2026-12-11" data-cell="konflikte" aria-label="Ungelöste Konflikte der Französischen Revolution" maxlength="1600" placeholder="Gemeinsam formulierte Stichworte …"></textarea></td>
+              <td><textarea class="shared-cell" data-board="revolutions-erbe-2026-12-11" data-cell="napoleons_umgang" aria-label="Napoleons Umgang mit dem Erbe der Revolution" maxlength="1600" placeholder="Im Verlauf der Stunde ergänzen …"></textarea></td>
+            </tr></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <section class="lesson-step">
@@ -191,7 +214,7 @@
       <p class="source-note">Quellenkritischer Hinweis: M1 ist eine zeitgenössische Darstellung, aber kein unmittelbarer Bericht über den tatsächlichen Alpenübergang. Napoleon überquerte den Pass auf einem Maultier; auch M2 bleibt eine künstlerische Deutung.</p>
     </section>
 
-    <section class="lesson-step">
+    <section class="lesson-step" data-shared-board="napoleonbild-vergleich-2026-12-11">
       <h2>Austausch in gemischten Gruppen</h2>
       <p>Finde dich mit Expertinnen und Experten der jeweils anderen Bildquelle zusammen. Übertragt eure Beobachtungen in das Vergleichsraster.</p>
       <p class="table-instructions">Trage die Ergebnisse direkt in die Spalte deiner Expertengruppe ein. Die Einträge werden automatisch gespeichert und sind für den gesamten Kurs sichtbar.</p>
@@ -248,16 +271,20 @@
       </ol>
     </section>
 
-    <section class="lesson-step">
+    <section class="lesson-step" data-shared-board="napoleon-begriffsnetz-2026-12-11">
       <h2>Napoleons Identitätsangebot erklären</h2>
-      <p>Verknüpft eure Bildanalyse mit M3 und den Begriffen aus den Vorstunden. Nutzt auf eurer digitalen Gruppennotiz oder auf Papier diese Struktur:</p>
-      <div class="panel">
-        <p><strong>Bildbeleg</strong> → <strong>Deutung der Vergangenheit</strong> → <strong>Erinnerungsform</strong> → <strong>Identitätsangebot</strong></p>
-        <p>Bezieht mindestens einen Begriff aus den Vorstunden und einen Begriff aus dem Gedächtnismodell ein.</p>
+      <p>Verknüpft eure Bildanalyse mit M3 und den Begriffen aus den Vorstunden. Entwickelt eure Deutung im gemeinsamen digitalen Tafelbild:</p>
+      <div class="map-flow">
+        <div class="map-node"><h3>1 · Bildquelle</h3><textarea class="shared-cell" data-board="napoleon-begriffsnetz-2026-12-11" data-cell="bildquelle" aria-label="Begriffsnetz – Bildquelle und Beleg" maxlength="1200" placeholder="Bilddetail aus M1 oder M2 …"></textarea></div>
+        <div class="map-node"><h3>2 · Vergangenheitsdeutung</h3><textarea class="shared-cell" data-board="napoleon-begriffsnetz-2026-12-11" data-cell="deutung" aria-label="Begriffsnetz – Deutung der Vergangenheit" maxlength="1200" placeholder="Wie wird Napoleon dargestellt? …"></textarea></div>
+        <div class="map-node"><h3>3 · Gedächtnis</h3><textarea class="shared-cell" data-board="napoleon-begriffsnetz-2026-12-11" data-cell="gedaechtnis" aria-label="Begriffsnetz – Erinnerungsform" maxlength="1200" placeholder="Kollektiv, kulturell, funktional …"></textarea></div>
+        <div class="map-node"><h3>4 · Identitätsangebot</h3><textarea class="shared-cell" data-board="napoleon-begriffsnetz-2026-12-11" data-cell="identitaet" aria-label="Begriffsnetz – Identitätsangebot" maxlength="1200" placeholder="Welche Vorstellung von Frankreich entsteht? …"></textarea></div>
       </div>
+      <p class="comparison-save-status" role="status" aria-live="polite">Begriffsnetz wird geladen …</p>
+      <p class="live-board-intro">Die Pfeile zeigen, wie aus einem konkreten Bildbeleg eine Deutung und daraus ein Erinnerungs- und Identitätsangebot entsteht. Die Einträge sind für den Kurs sichtbar.</p>
       <ol class="task-list" start="10">
-        <li>Erklärt, wie die Napoleonbilder ein Identitätsangebot formen. Nutzt mindestens drei Fachbegriffe und belegt eure Aussagen mit M1, M2 und M3. (GA. 12 Min.)</li>
-        <li>Stellt eure Deutungskarte vor. Belegt eure Kernaussage mit einem Bilddetail und erklärt, wie mindestens ein Fachbegriff eure Deutung präzisiert. (UG. 9 Min.)</li>
+        <li>Erklärt, wie die Napoleonbilder ein Identitätsangebot formen. Nutzt mindestens drei Fachbegriffe und belegt eure Aussagen mit M1, M2 und M3. Tragt eure gemeinsame Deutung in das Begriffsnetz ein. (GA. 12 Min.)</li>
+        <li>Erläutert das Begriffsnetz. Belegt eure Kernaussage mit einem Bilddetail und erklärt, wie mindestens ein Fachbegriff eure Deutung präzisiert. (UG. 9 Min.)</li>
       </ol>
     </section>
 
@@ -291,36 +318,34 @@
 
   <script type="module">
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
     const supabase = createClient(
       "https://pcjjvjrywejuezcjhcku.supabase.co",
       "sb_publishable_9lt0h_j7WNuQWae5C8b2bA_xKnHLItc"
     );
-    const boardId = "napoleonbild-vergleich-2026-12-11";
+    const defaultBoardId = "napoleonbild-vergleich-2026-12-11";
     const cellPrefix = "__NAPOLEON_TABLE_CELL_V1__:";
     const cells = [...document.querySelectorAll(".shared-cell[data-cell]")];
-    const status = document.getElementById("comparison-save-status");
     const saveTimers = new Map();
     const pending = new Set();
+    const boardIds = [...new Set(cells.map(field => field.dataset.board || defaultBoardId))];
 
-    function setStatus(message, state = "") {
+    function boardIdFor(field) { return field.dataset.board || defaultBoardId; }
+    function boardFor(id) {
+      return [...document.querySelectorAll("[data-shared-board]")].find(board => board.dataset.sharedBoard === id);
+    }
+    function setStatus(id, message, state = "") {
+      const status = boardFor(id)?.querySelector(".comparison-save-status");
+      if (!status) return;
       status.textContent = message;
       status.dataset.state = state;
     }
-
-    async function loadCells() {
-      const { data, error } = await supabase
-        .from("board_posts")
-        .select("content, created_at")
-        .eq("board_id", boardId)
-        .order("created_at", { ascending: false })
-        .limit(1000);
-
+    async function loadBoard(id) {
+      const { data, error } = await supabase.from("board_posts").select("content, created_at")
+        .eq("board_id", id).order("created_at", { ascending: false }).limit(1000);
       if (error) {
-        setStatus("Die Tabelle konnte nicht geladen werden. Bitte melde dich bei der Lehrkraft.", "error");
+        setStatus(id, "Das Tafelbild konnte nicht geladen werden. Bitte melde dich bei der Lehrkraft.", "error");
         return;
       }
-
       const latest = new Map();
       for (const row of data || []) {
         if (!row.content.startsWith(cellPrefix)) continue;
@@ -329,53 +354,44 @@
         const key = row.content.slice(cellPrefix.length, split);
         if (!latest.has(key)) latest.set(key, row.content.slice(split + 1));
       }
-
-      for (const field of cells) {
-        if (pending.has(field.dataset.cell) || document.activeElement === field) continue;
+      for (const field of cells.filter(item => boardIdFor(item) === id)) {
+        const key = id + ":" + field.dataset.cell;
+        if (pending.has(key) || document.activeElement === field) continue;
         field.value = latest.get(field.dataset.cell) || "";
       }
-      setStatus("Alle Einträge sind für den Kurs sichtbar.", "saved");
+      setStatus(id, "Gespeichert · für den Kurs sichtbar", "saved");
     }
-
     async function saveCell(field) {
-      const key = field.dataset.cell;
+      const id = boardIdFor(field), key = id + ":" + field.dataset.cell;
       pending.add(key);
-      setStatus("Änderung wird gespeichert …");
+      setStatus(id, "Änderung wird gespeichert …");
       const { error } = await supabase.from("board_posts").insert({
-        board_id: boardId,
-        content: cellPrefix + key + "\n" + field.value
+        board_id: id, content: cellPrefix + field.dataset.cell + "\n" + field.value
       });
-
       if (error) {
         pending.delete(key);
-        setStatus("Speichern fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.", "error");
+        setStatus(id, "Speichern fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.", "error");
         return;
       }
-
       pending.delete(key);
-      setStatus("Gespeichert · für den Kurs sichtbar", "saved");
-      await loadCells();
+      setStatus(id, "Gespeichert · für den Kurs sichtbar", "saved");
+      await loadBoard(id);
     }
-
     for (const field of cells) {
       field.addEventListener("input", () => {
-        pending.add(field.dataset.cell);
-        setStatus("Änderung wird gespeichert …");
-        window.clearTimeout(saveTimers.get(field.dataset.cell));
-        saveTimers.set(field.dataset.cell, window.setTimeout(() => saveCell(field), 650));
+        const id = boardIdFor(field), key = id + ":" + field.dataset.cell;
+        pending.add(key);
+        setStatus(id, "Änderung wird gespeichert …");
+        window.clearTimeout(saveTimers.get(key));
+        saveTimers.set(key, window.setTimeout(() => saveCell(field), 650));
       });
     }
-
-    await loadCells();
-    supabase
-      .channel("napoleon-table-" + boardId)
-      .on("postgres_changes", {
-        event: "INSERT",
-        schema: "public",
-        table: "board_posts",
-        filter: "board_id=eq." + boardId
-      }, () => loadCells())
-      .subscribe();
+    await Promise.all(boardIds.map(loadBoard));
+    for (const id of boardIds) {
+      supabase.channel("napoleon-table-" + id)
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "board_posts", filter: "board_id=eq." + id }, () => loadBoard(id))
+        .subscribe();
+    }
   </script>
 \n</body>
 </html>

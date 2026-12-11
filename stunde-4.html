@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174b4b">
+  <meta name="description" content="Unterrichtsstunde zu Erinnerungskultur, Gedächtnis und Identitätsangeboten an sechs kritischen Fallbeispielen.">
+  <title>Erinnerung verändert sich · Montag, 14. Dezember 2026</title>
+  <link rel="stylesheet" href="site.css?v=20261207-canva-redesign-4">
+  <script src="site.js?v=20261207-toolbar-10" defer></script>
+  <style>
+    .lesson-step { background:var(--paper); }
+    .lesson-step h2 { font-family:"League Spartan","DM Sans",sans-serif; letter-spacing:-.02em; }
+    .lesson-step p, .lesson-step li { font-size:clamp(1rem,1.35vw,1.3rem); }
+    .date-line { color:var(--muted); font-weight:700; letter-spacing:.04em; }
+    .hero-slide { color:#fff; background:linear-gradient(115deg,rgba(10,45,43,.9),rgba(14,56,48,.67)),url("history-collage.webp") center/cover; }
+    .hero-slide h2 { max-width:1100px; font-size:clamp(2.5rem,6vw,5.6rem)!important; color:white; }
+    .hero-slide .lead { max-width:1050px; font-size:clamp(1.3rem,2.4vw,2.1rem); color:#f8f2e7; }
+    .hero-slide .eyebrow { color:#e7d5a5; }
+    .goal-grid,.three-col,.case-grid,.timeline-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:1.1rem 0; }
+    .goal,.concept,.case-card,.station,.prompt-card { padding:1rem 1.15rem; border:1px solid var(--line); border-radius:18px; background:#fff; box-shadow:0 10px 24px rgba(24,52,48,.06); }
+    .goal h3,.concept h3,.case-card h3,.station h3 { margin:.1rem 0 .45rem; color:var(--petrol-deep); }
+    .goal p,.concept p,.case-card p,.station p { margin:.2rem 0; }
+    .number-chip { display:inline-grid; place-items:center; min-width:2.1rem; height:2.1rem; padding:0 .45rem; margin:0 .35rem .45rem 0; border-radius:50%; background:var(--petrol); color:white; font-weight:800; }
+    .tag { display:inline-block; padding:.25rem .65rem; margin:.2rem .25rem .2rem 0; border-radius:999px; background:var(--sand-light); color:var(--petrol-deep); font-size:.82rem; font-weight:750; }
+    .quote-large { padding:1.2rem 1.5rem; border-left:6px solid #b28c55; border-radius:0 18px 18px 0; background:#f3eee4; color:#183d39; font-size:clamp(1.2rem,2vw,1.8rem); font-weight:700; }
+    .term-row { display:flex; flex-wrap:wrap; gap:.55rem; margin:.8rem 0; }
+    .term { padding:.55rem .8rem; border-radius:12px; background:var(--petrol-soft); font-weight:700; }
+    .two-col { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+    .source-links { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.7rem; }
+    .source-links a { display:inline-block; padding:.45rem .7rem; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:.88rem; font-weight:700; }
+    .task-box { margin:1rem 0; padding:1rem 1.2rem; border-radius:16px; background:var(--petrol-soft); }
+    .task-box strong { color:var(--petrol-deep); }
+    .board-frame { width:100%; height:min(64vh,680px); min-height:390px; border:1px solid var(--line); border-radius:16px; background:#eee; }
+    .board-instructions { margin:.4rem 0 .8rem; color:var(--muted); }
+    .key-note { padding:.8rem 1rem; border-radius:14px; background:#fff6d8; }
+    .synthesis { font-size:clamp(1.2rem,1.8vw,1.8rem)!important; font-weight:700; }
+    .memory-figure { margin:1rem 0; padding:.8rem; border-radius:16px; background:#fff; }
+    .memory-figure img { display:block; max-width:100%; max-height:40vh; margin:auto; object-fit:contain; }
+    .memory-figure figcaption { color:var(--muted); text-align:center; font-size:.8rem; }
+    .present-button { font-size:1.05rem; padding:13px 22px; }
+    .lesson-toolbar { margin:1rem 0 1.5rem; }
+    .lesson-toolbar p { max-width:800px; }
+    .task-list li { margin:.7rem 0; }
+    @media(max-width:850px) {
+      .goal-grid,.three-col,.case-grid,.timeline-grid,.two-col { grid-template-columns:1fr; }
+      .board-frame { min-height:360px; height:65vh; }
+    }
+    body.is-presenting .lesson-step { background:#fbfaf7; }
+    body.is-presenting .hero-slide { background:linear-gradient(115deg,rgba(10,45,43,.91),rgba(14,56,48,.72)),url("history-collage.webp") center/cover; }
+    body.is-presenting .board-frame { height:65vh; }
+    body.is-presenting .goal p, body.is-presenting .concept p, body.is-presenting .case-card p, body.is-presenting .station p { font-size:clamp(.9rem,1.15vw,1.15rem); }
+    body.is-presenting .source-links a { font-size:.78rem; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <button class="menu-button" type="button" data-menu-toggle aria-controls="siteNav" aria-expanded="false">Menü</button>
+    <a class="topbar-title" href="index.html">Leistungskurs Geschichte</a>
+    <span class="topbar-spacer"></span><span class="topbar-crumb">Lernbereich 2 · 12. Jahrgangsstufe</span>
+  </div>
+  <nav class="sidebar" id="siteNav" aria-label="Hauptnavigation" hidden>
+    <p class="sidebar-title">Kursnavigation</p>
+    <a href="index.html">Kursübersicht</a><a href="lern.html">Lernbereiche</a>
+    <a href="geschichtskultur.html">Aktueller Lernbereich</a><a href="sequenzplan.html">Sequenzplan</a>
+    <a href="stunde-1.html">Fr., 04.12.2026 · Geschichte, Erinnerung und Identität</a>
+    <a href="stunde-2.html">Mo., 07.12.2026 · Geschichtskultur, Erinnerung und Identität</a>
+    <a href="stunde-3.html">Fr., 11.12.2026 · Napoleon zwischen Revolution und Kaiserreich</a>
+    <a href="stunde-4.html" aria-current="page">Mo., 14.12.2026 · Erinnerungskultur im Wandel</a>
+    <a href="abitur2027.html">Abitur 2027</a><a href="lexikon.html">Lexikon</a>
+  </nav>
+  <main class="page page-narrow">
+    <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="geschichtskultur.html">Lernbereich 2</a><span>›</span><span>14. Dezember 2026</span></nav>
+    <header class="hero page-hero">
+      <div class="hero-copy"><p class="eyebrow">Montag · 14. Dezember 2026 · Lernbereich 2</p><h1>Erinnerungskultur im Wandel</h1><p>Wie Gesellschaften Vergangenheit auswählen, deuten und für die Gegenwart nutzen</p></div>
+    </header>
+    <div class="lesson-toolbar">
+      <p>Arbeite mit den bereitgestellten Quellen, den Fachbegriffen aus den Vorstunden und den digitalen Gruppenpinnwänden.</p>
+      <button class="present-button" type="button" data-present-start>Präsentation starten</button>
+    </div>
+
+    <section class="lesson-step hero-slide">
+      <p class="eyebrow">Lernbereich 2 · Geschichte, Erinnerung und Identität</p>
+      <h2>Erinnerung verändert sich</h2>
+      <p class="lead">Wer erinnert woran, auf welche Weise – und mit welchem Bild von Gemeinschaft?</p>
+      <p class="date-line">Montag, 14. Dezember 2026</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Ein Dresdner Fall: zwei Arten des Erinnerns</h2>
+      <div class="two-col">
+        <article class="prompt-card"><span class="tag">Erzählung in der Familie</span><p>Dein Großvater erzählt beim Abendessen, wie er als Jugendlicher die Öffnung der Grenze 1989 erlebt hat. Er erinnert sich an die Stimmung, seine Hoffnungen und daran, was sich für ihn später verändert hat.</p></article>
+        <article class="prompt-card"><span class="tag">Öffentliche Erinnerung</span><p>Am 9. November zeigen Nachrichten, Museen und Gedenkveranstaltungen jedes Jahr Bilder vom Mauerfall. Sie erzählen von friedlicher Revolution, Freiheit und deutscher Einheit.</p></article>
+      </div>
+      <ol class="task-list">
+        <li>Erläutere am Fallbeispiel den Unterschied zwischen kommunikativem und kulturellem Gedächtnis. Zeige zugleich, wie sich beide Formen gegenseitig beeinflussen können. (PA. 4 Min.)</li>
+      </ol>
+      <p class="key-note"><strong>Leitfrage:</strong> Welche Erfahrungen werden in der persönlichen Erzählung sichtbar, welche Auswahl und Deutung zeigt die öffentliche Erinnerung?</p>
+      <div class="source-links"><a href="https://www.hdg.de/lemo/kapitel/deutsche-einheit/friedliche-revolution/fall-der-mauer.html" target="_blank" rel="noopener">LeMO · Der Fall der Mauer</a></div>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Stundenfrage und Zielorientierung</h2>
+      <p class="quote-large">Wie verändert sich die öffentliche Erinnerung an ein Ereignis – und welches Identitätsangebot entsteht dadurch?</p>
+      <div class="goal-grid">
+        <article class="goal"><span class="tag">Wissen</span><h3>Erinnerung beschreiben</h3><p>Du unterscheidest kommunikatives und kulturelles Gedächtnis und kennst Medien, Träger und Formen öffentlicher Erinnerung.</p></article>
+        <article class="goal"><span class="tag">Kompetenz</span><h3>Wandel analysieren und beurteilen</h3><p>Du analysierst Perspektiven, Funktionen und Leerstellen von Erinnerungsangeboten und belegst, wie sich ihre Deutung verändert.</p></article>
+        <article class="goal"><span class="tag">Werte</span><h3>Pluralität reflektieren</h3><p>Du prüfst, wessen Erfahrungen sichtbar werden und wie eine demokratische, multiperspektivische Erinnerung aussehen kann.</p></article>
+      </div>
+      <p><strong>Arbeitsweg:</strong> Gedächtnismodell klären → Deutungen am Beispiel vergleichen → einen Erinnerungswandel in einem Fall untersuchen → Ergebnisse auf einer digitalen Pinnwand sichern → ein begründetes Urteil formulieren.</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Wissenschaftlicher Impuls: Erinnerung ist Gegenwartsarbeit</h2>
+      <div class="quote-large">Vergangenheit wird nicht einfach unverändert weitergegeben. Gruppen wählen aus, welche Erfahrungen sie erzählen, bewahren, sichtbar machen oder in den Hintergrund rücken.</div>
+      <div class="three-col">
+        <article class="concept"><h3>Kommunikatives Gedächtnis</h3><p>Erinnerungen, die Menschen im Alltag miteinander austauschen – häufig über persönliche Erlebnisse und innerhalb weniger Generationen.</p></article>
+        <article class="concept"><h3>Kulturelles Gedächtnis</h3><p>Erinnerung, die durch Bilder, Texte, Denkmäler, Filme, Rituale und Institutionen über längere Zeit weitergegeben wird.</p></article>
+        <article class="concept"><h3>Erinnerungskultur</h3><p>Die gesellschaftliche Praxis, in der Vergangenheit dargestellt, gedeutet, diskutiert und für Gegenwart und Zukunft bedeutsam gemacht wird.</p></article>
+      </div>
+      <p><strong>Wichtig:</strong> Kommunikatives und kulturelles Gedächtnis sind keine strikt aufeinanderfolgenden Stufen. Zeitzeugenerzählungen können in Museen oder Gedenkformen eingehen; öffentliche Bilder beeinflussen wiederum, woran sich Menschen erinnern.</p>
+      <p class="source-note">Theoriebezug: Jan Assmann unterscheidet Formen kollektiver Erinnerung nach Trägern, Medien und zeitlicher Reichweite. Die Unterscheidung ist ein Analysewerkzeug, keine starre Schublade.</p>
+      <div class="source-links"><a href="https://www.bpb.de/themen/erinnerung/geschichte-und-erinnerung/39857/medien-und-erinnerung/" target="_blank" rel="noopener">bpb · Medien und Erinnerung</a><a href="https://www.bpb.de/themen/deutschlandarchiv/518214/der-13-februar-1945-im-kollektiven-gedaechtnis-dresdens/" target="_blank" rel="noopener">bpb · Kollektives Gedächtnis in Dresden</a></div>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Modellfall: Deutungen der Französischen Revolution</h2>
+      <p>Ein Historiker betont: Zur Französischen Revolution gibt es keine einzige verbindliche Deutung. Politische Gruppen erzählen dieselben Ereignisse mit unterschiedlichen Schwerpunkten.</p>
+      <div class="two-col">
+        <article class="concept"><span class="tag">Nationalsozialistische Deutung</span><h3>Abwertung und Abgrenzung</h3><p>Die NS-Ideologie verwarf die universalistischen Ansprüche von Freiheit und Gleichheit und deutete die Revolution durch ihr rassistisches und antisemitisches Weltbild als Bedrohung. Diese Darstellung legitimierte die eigene autoritäre Ordnung.</p></article>
+        <article class="concept"><span class="tag">DDR-Geschichtsbild</span><h3>Etappe zum Sozialismus</h3><p>Die marxistisch-leninistische Geschichtsschreibung deutete die Revolution vor allem als bürgerlich-demokratischen Umbruch gegen den Feudalismus und als Schritt in einer gesetzmäßig gedachten Entwicklung zum Sozialismus.</p></article>
+      </div>
+      <p class="key-note"><strong>Vergleich mit Distanz:</strong> Die beiden Diktaturen werden nicht gleichgesetzt. Untersucht wird, wie politische Systeme Vergangenheit auswählen und für ihre Legitimation nutzen.</p>
+      <ol class="task-list">
+        <li>Vergleiche die beiden Deutungsmuster. Arbeite heraus, welche Aspekte der Revolution jeweils betont oder abgewertet werden und welches politische Selbstbild dadurch gestützt wird. (PA. 6 Min.)</li>
+        <li>Formuliere eine Prüffrage, mit der sich eine politische Geschichtserzählung kritisch untersuchen lässt. (UG. 2 Min.)</li>
+      </ol>
+      <div class="source-links"><a href="https://www.bpb.de/shop/zeitschriften/apuz/archiv/534857/die-franzoesische-revolution-von-1789-grundpositionen-der-deutung/" target="_blank" rel="noopener">Eberhard Schmitt · Deutungen der Französischen Revolution</a><a href="https://www.bpb.de/shop/zeitschriften/apuz/archiv/534058/geschichtswissenschaft-und-geschichtsverstaendnis-in-der-ddr-seit-1945/" target="_blank" rel="noopener">bpb · Geschichtswissenschaft in der DDR</a></div>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Euer Analyseauftrag</h2>
+      <p class="synthesis">Untersucht nicht nur, woran erinnert wird. Findet heraus, wie sich die Deutung verändert hat, wer sie geprägt hat und welche Identität sie anbietet.</p>
+      <div class="timeline-grid">
+        <article class="station"><span class="number-chip">1</span><h3>Entstehung</h3><p>Was geschah? Welche erste Deutung oder Erinnerung entstand – und in welchem Kontext?</p></article>
+        <article class="station"><span class="number-chip">2</span><h3>Wandel</h3><p>Welche politischen, gesellschaftlichen oder medialen Veränderungen prägten die Erinnerung neu?</p></article>
+        <article class="station"><span class="number-chip">3</span><h3>Gegenwart</h3><p>Wie wird heute erinnert? Welche Deutung ist sichtbar, umstritten oder an den Rand gedrängt?</p></article>
+      </div>
+      <div class="term-row"><span class="term">kollektives Gedächtnis</span><span class="term">kommunikatives Gedächtnis</span><span class="term">kulturelles Gedächtnis</span><span class="term">Funktionsgedächtnis</span><span class="term">Speichergedächtnis</span><span class="term">Erinnerungskultur</span><span class="term">Geschichtskultur</span><span class="term">Mythos</span><span class="term">Identitätsangebot</span></div>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Sechs Fälle aus Deutschland und der Welt</h2>
+      <p>Deine Lehrkraft teilt die Klasse in Paare ein. Jedes Paar erhält einen Fall. Nutzt die verlinkten Materialien als Ausgangspunkt und prüft die Darstellungen kritisch.</p>
+      <div class="case-grid">
+        <article class="case-card"><span class="number-chip">A</span><h3>Der Goldene Reiter · Dresden</h3><p>Von der Herrschaftsinszenierung Augusts des Starken zum Dresdner Wahrzeichen.</p><span class="tag">Denkmal · Stadtidentität</span></article>
+        <article class="case-card"><span class="number-chip">B</span><h3>Der 13. Februar · Dresden</h3><p>Bombardierung, Opfererzählung, politische Instrumentalisierung und pluralisiertes Gedenken.</p><span class="tag">Gedenktag · Erinnerungskonflikt</span></article>
+        <article class="case-card"><span class="number-chip">C</span><h3>Mauerfall und Einheit · Deutschland</h3><p>Freiheitserzählung, Wiedervereinigung und unterschiedliche Erfahrungen des Umbruchs.</p><span class="tag">Zeitgeschichte · Erfahrung</span></article>
+        <article class="case-card"><span class="number-chip">D</span><h3>Waffenstillstand 1918 · Europa</h3><p>Vom Kriegsende und der Trauer über die politische Umdeutung zum heutigen Friedensgedenken.</p><span class="tag">Gedenkkultur · Mythos</span></article>
+        <article class="case-card"><span class="number-chip">E</span><h3>Che Guevara · Welt</h3><p>Vom Revolutionär zum globalen Protestsymbol und zur kommerzialisierten Bildmarke.</p><span class="tag">Bildikone · Kommerzialisierung</span></article>
+        <article class="case-card"><span class="number-chip">F</span><h3>11. September 2001 · Welt</h3><p>Vom unmittelbaren Trauma zu Gedenkort, nationaler Erzählung und politischer Deutung.</p><span class="tag">Ereignis · Memorialisierung</span></article>
+      </div>
+      <ol class="task-list"><li>Übernimm den zugeteilten Fall und öffne das passende Quellenpaket. Notiere, welche Materialien zeitgenössische Quellen und welche spätere Deutungen sind. (PA. 4 Min.)</li></ol>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Fall A · Der Goldene Reiter in Dresden</h2>
+      <div class="timeline-grid">
+        <article class="station"><h3>Entstehung</h3><p>Das Reiterstandbild zeigt August den Starken in antikisierender Herrscherpose. Es macht dynastischen Rang und Macht sichtbar.</p></article>
+        <article class="station"><h3>Wandel</h3><p>Das Denkmal überstand die Kriegszerstörung eingelagert; nach seiner Wiederaufstellung wurde seine Bedeutung zunehmend mit dem Stadtbild verbunden.</p></article>
+        <article class="station"><h3>Gegenwart</h3><p>Es gilt als Wahrzeichen und touristisches Bild Dresdens. Prüft, ob die herrschaftliche Bildaussage dabei verblasst oder weiterwirkt.</p></article>
+      </div>
+      <p><strong>Material:</strong> Denkmalbeschreibung, Bild und Stadtgeschichte.</p>
+      <div class="source-links"><a href="https://www.visit-dresden-elbland.de/de/poi/goldener-reiter/" target="_blank" rel="noopener">Dresden Elbland · Goldener Reiter</a><a href="https://www.dresden-und-sachsen.de/dresden/goldener_reiter.htm" target="_blank" rel="noopener">Beschreibung und Geschichte des Denkmals</a><a href="https://tu-dresden.de/gsw/phil/ige" target="_blank" rel="noopener">TU Dresden · Institut für Geschichte</a></div>
+      <p class="key-note"><strong>Kritische Frage:</strong> Was wird durch das Denkmal als ruhmreiche Stadtgeschichte sichtbar – und welche Perspektiven auf Herrschaft und Gesellschaft fehlen?</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Fall B · Der 13. Februar in Dresden</h2>
+      <div class="timeline-grid">
+        <article class="station"><h3>Entstehung</h3><p>Die Bombardierung 1945 wurde bereits in der NS-Propaganda für eine einseitige Opfererzählung genutzt; überhöhte Opferzahlen und das Bild der unschuldigen Kulturstadt prägten den Mythos.</p></article>
+        <article class="station"><h3>Wandel</h3><p>In der DDR wurde das Gedenken in ein antifaschistisches und gegen den Westen gerichtetes Deutungsmuster eingebunden. Nach 1990 wurden lokale Forschung und die deutsche Kriegsgeschichte stärker einbezogen.</p></article>
+        <article class="station"><h3>Gegenwart</h3><p>Heute stehen Trauer, historische Einordnung, Gegenprotest und der Umgang mit rechtsextremer Instrumentalisierung nebeneinander.</p></article>
+      </div>
+      <div class="source-links"><a href="https://www.bpb.de/themen/deutschlandarchiv/518214/der-13-februar-1945-im-kollektiven-gedaechtnis-dresdens/" target="_blank" rel="noopener">bpb · Der 13. Februar im kollektiven Gedächtnis</a><a href="https://www.dresden.de/de/stadtraum/gesellschaft/erinnerungskultur/13-februar.php" target="_blank" rel="noopener">Landeshauptstadt Dresden · Erinnerungskultur</a><a href="https://www.dresden.de/de/rathaus/aktuelles/pressemitteilungen/archiv/2025/pm_013.php" target="_blank" rel="noopener">Dresden · Historische Einordnung und Gedenken</a></div>
+      <p class="key-note"><strong>Kritische Frage:</strong> Wie lässt sich der Opfer der Bombardierung gedenken, ohne den Kontext des von Deutschland begonnenen Krieges auszublenden?</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Fall C · Mauerfall und deutsche Einheit</h2>
+      <div class="timeline-grid">
+        <article class="station"><h3>1989/90</h3><p>Die Öffnung der Mauer wurde von vielen als Befreiung und Möglichkeit zur Einheit erlebt. Die friedliche Revolution und die Proteste in der DDR sind Teil der Ereignisgeschichte.</p></article>
+        <article class="station"><h3>Erinnerung nach der Einheit</h3><p>Öffentliche Erzählungen betonten häufig Freiheit und nationale Einheit. Zugleich verlief der gesellschaftliche und wirtschaftliche Umbau für viele Menschen mit Verlust- und Entwertungserfahrungen.</p></article>
+        <article class="station"><h3>Gegenwart</h3><p>Gedenkorte und Zeitzeugengespräche vermitteln unterschiedliche Perspektiven. Prüft, wessen Stimme in einer einheitlichen Erfolgserzählung zu hören ist.</p></article>
+      </div>
+      <div class="source-links"><a href="https://www.hdg.de/lemo/kapitel/deutsche-einheit/friedliche-revolution/fall-der-mauer.html" target="_blank" rel="noopener">LeMO · Fall der Mauer</a><a href="https://www.hdg.de/zeitgeschichtliches-forum/ausstellungen/test-the-west-fotografien-von-daniel-biskup" target="_blank" rel="noopener">Haus der Geschichte · Test the West</a><a href="https://www.hdg.de/presse/pressemitteilung-2024-10-23-35-jahre-friedliche-revolution-und-mauerfall-jubilaeumsveranstaltungen-im-traenenpalast" target="_blank" rel="noopener">Tränenpalast · Erinnerung an die Teilung</a></div>
+      <p class="key-note"><strong>Kritische Frage:</strong> Wie können Freiheit und Einheit erinnert werden, ohne die unterschiedlichen Erfahrungen in Ost und West zu glätten?</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Fall D · Das Ende des Ersten Weltkriegs</h2>
+      <p class="key-note"><strong>Begriffspräzision:</strong> Der Waffenstillstand vom 11. November 1918 beendete die Kampfhandlungen. Der formelle Friedensvertrag von Versailles folgte 1919.</p>
+      <div class="timeline-grid">
+        <article class="station"><h3>1918/19</h3><p>Niederlage, Revolution, Heimkehr und Trauer prägten die ersten Deutungen. Der Volkstrauertag wurde als Gedenken an die Kriegstoten eingeführt.</p></article>
+        <article class="station"><h3>1934–1945</h3><p>Das NS-Regime machte aus dem Volkstrauertag den „Heldengedenktag“ und lud ihn mit nationaler und militärischer Symbolik auf.</p></article>
+        <article class="station"><h3>Nach 1945 bis heute</h3><p>Der Volkstrauertag wurde wieder eingeführt und als Mahnung zu Versöhnung, Verständigung und Frieden umgedeutet; heute erinnert er an Opfer von Krieg und Gewaltherrschaft.</p></article>
+      </div>
+      <div class="source-links"><a href="https://www.volksbund.de/erinnern-gedenken/volkstrauertag/geschichte-des-volkstrauertages" target="_blank" rel="noopener">Volksbund · Geschichte des Volkstrauertages</a><a href="https://www.bpb.de/themen/krieg-konflikt/dossier-krieg-in-der-ukraine/505546/erinnerung-an-den-ersten-weltkrieg/" target="_blank" rel="noopener">bpb · Erinnerung an den Ersten Weltkrieg</a></div>
+      <p class="key-note"><strong>Kritische Frage:</strong> Wie veränderte sich die Erinnerung, wenn Trauer um die Toten in Heldenverehrung umgedeutet wurde?</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Fall E · Che Guevara als Bildikone</h2>
+      <div class="timeline-grid">
+        <article class="station"><h3>1960</h3><p>Alberto Kordas Foto „Guerrillero Heroico“ zeigt Che Guevara als entschlossenen Revolutionär. Das Bild wurde zunächst im politischen Kontext verbreitet.</p></article>
+        <article class="station"><h3>1960er/70er Jahre</h3><p>Das Bild wurde zu einem globalen Symbol für Protest und Rebellion. Unterschiedliche Bewegungen eigneten es sich mit jeweils eigenen Bedeutungen an.</p></article>
+        <article class="station"><h3>Gegenwart</h3><p>Das Motiv erscheint auf Kleidung und Waren. Prüft, ob die kommerzielle Nutzung die politischen Ideen bewahrt, vereinfacht oder entpolitisiert.</p></article>
+      </div>
+      <div class="source-links"><a href="https://germanhistorydocs.org/two-germanies-1961-1989/ghdi%3Aimage-5045" target="_blank" rel="noopener">GHDI · Che Guevara als revolutionäre Ikone</a><a href="https://academic.oup.com/book/32406/chapter-abstract/268706176" target="_blank" rel="noopener">Oxford Academic · Politik und Konsum</a><a href="https://www.icp.org/exhibitions/che-revolution-and-commerce" target="_blank" rel="noopener">International Center of Photography · Revolution and Commerce</a></div>
+      <p class="key-note"><strong>Kritische Frage:</strong> Was geschieht mit einer politischen Erinnerung, wenn das Bild weltweit konsumiert wird, die Geschichte dahinter aber kaum bekannt ist?</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Fall F · 11. September 2001</h2>
+      <div class="timeline-grid">
+        <article class="station"><h3>2001</h3><p>Die Anschläge wurden als massiver Gewaltbruch und als kollektives Trauma erinnert. Bilder der Angriffe und persönliche Zeugnisse verbreiteten sich weltweit.</p></article>
+        <article class="station"><h3>Gedenken und Politik</h3><p>Gedenkorte bewahren Namen und persönliche Geschichten. Zugleich wurden die Anschläge politisch zur Begründung von Sicherheitsmaßnahmen und des „Kriegs gegen den Terror“ herangezogen.</p></article>
+        <article class="station"><h3>Gegenwart</h3><p>Erinnerung verbindet Trauer und Solidarität mit Debatten über Krieg, Sicherheit, Rassismus und die Folgen politischer Entscheidungen.</p></article>
+      </div>
+      <div class="source-links"><a href="https://www.911memorial.org/visit/museum" target="_blank" rel="noopener">National September 11 Memorial & Museum</a><a href="https://www.911memorial.org/learn/resources/commemoration" target="_blank" rel="noopener">9/11 Memorial · Commemoration</a><a href="https://www.bpb.de/themen/zeit-kulturgeschichte/zeitgeschichte/504333/der-11-september-2001/" target="_blank" rel="noopener">bpb · 11. September 2001</a></div>
+      <p class="key-note"><strong>Kritische Frage:</strong> Wie kann das Gedenken an die Opfer von 9/11 von politischen Deutungen und späteren Kriegen unterschieden werden?</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Arbeit in den Paaren: Erinnerungswandel nachweisen</h2>
+      <div class="task-box"><strong>Gemeinsamer Auftrag:</strong> Erarbeitet einen begründeten Wandel der Erinnerung an euren Fall. Nutzt mindestens zwei Materialien, darunter eine zeitgenössische Quelle oder ein zeitgenössisches Bild und eine spätere Deutung.</div>
+      <ol class="task-list">
+        <li>Analysiere die Materialien im Hinblick auf Urheber, Entstehungskontext, Perspektive, Adressaten und Aussage. Belege deine Deutung mit konkreten Bild- oder Textdetails. (PA. 8 Min.)</li>
+        <li>Vergleiche mindestens zwei zeitliche Stationen. Arbeite heraus, was sich an Trägern, Medien, Deutungen und Funktionen der Erinnerung verändert hat und was fortbesteht. (PA. 10 Min.)</li>
+        <li>Wende mindestens drei Fachbegriffe passend auf euren Fall an. Erkläre dabei, welche Erinnerung ins Funktionsgedächtnis rückt und was im Speichergedächtnis bleibt. (PA. 6 Min.)</li>
+        <li>Formuliere eine kritische Prüffrage: Welche Perspektive fehlt, welche Vereinfachung oder Instrumentalisierung ist möglich? (PA. 4 Min.)</li>
+      </ol>
+      <p class="key-note"><strong>Prüft euch:</strong> Trennt Ereignisgeschichte von späterer Erinnerung. Eine Gedenkform ist eine Quelle für die Zeit ihrer Entstehung und zugleich eine Deutung der Vergangenheit.</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Gestaltet euren digitalen Erinnerungszettel</h2>
+      <p>Wählt ein kreatives Format: kommentiertes Bild, Mini-Zeitleiste, Museumsetikett, Gedenkplakat oder kurzes Storyboard. Euer Produkt muss die historische Analyse sichtbar machen.</p>
+      <div class="three-col">
+        <article class="concept"><h3>1 · Wandel</h3><p>Zeigt drei Zeitstationen und markiert den Wendepunkt.</p></article>
+        <article class="concept"><h3>2 · Belege</h3><p>Verwendet zwei konkrete Quellenbelege mit Herkunft und Datierung.</p></article>
+        <article class="concept"><h3>3 · Deutung</h3><p>Erklärt mit drei Fachbegriffen das Identitätsangebot und eine Leerstelle.</p></article>
+      </div>
+      <ol class="task-list"><li>Erstellt einen digitalen Erinnerungszettel mit höchstens 120 Wörtern oder einem klar lesbaren visuellen Produkt. Tragt ihn in eure Fall-Pinnwand ein. (PA. 12 Min.)</li></ol>
+      <p class="key-note">Auf der Pinnwand können andere Paare euren Beitrag kommentieren. Schreibe sachlich, beziehe dich auf einen Beleg und stelle eine weiterführende Frage.</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Pinnwand A · Der Goldene Reiter</h2>
+      <p class="board-instructions">Gruppe A: Veröffentlicht euren Erinnerungszettel. Die anderen Paare ergänzen einen begründeten Kommentar.</p>
+      <iframe class="board-frame" title="Pinnwand: Der Goldene Reiter in Dresden" loading="lazy" src="https://herrpietzsch.github.io/Unterrichtstools/pinnwand.html?board=goldener-reiter&comments=1&title=Der%20Goldene%20Reiter%20%E2%80%93%20Dresden&label=Fall%20A"></iframe>
+    </section>
+    <section class="lesson-step">
+      <h2>Pinnwand B · 13. Februar in Dresden</h2>
+      <p class="board-instructions">Gruppe B: Veröffentlicht euren Erinnerungszettel. Die anderen Paare ergänzen einen begründeten Kommentar.</p>
+      <iframe class="board-frame" title="Pinnwand: Erinnerung an den 13. Februar in Dresden" loading="lazy" src="https://herrpietzsch.github.io/Unterrichtstools/pinnwand.html?board=13-februar-dresden&comments=1&title=13.%20Februar%20in%20Dresden&label=Fall%20B"></iframe>
+    </section>
+    <section class="lesson-step">
+      <h2>Pinnwand C · Mauerfall und Einheit</h2>
+      <p class="board-instructions">Gruppe C: Veröffentlicht euren Erinnerungszettel. Die anderen Paare ergänzen einen begründeten Kommentar.</p>
+      <iframe class="board-frame" title="Pinnwand: Mauerfall und deutsche Einheit" loading="lazy" src="https://herrpietzsch.github.io/Unterrichtstools/pinnwand.html?board=mauerfall-einheit&comments=1&title=Mauerfall%20und%20Einheit&label=Fall%20C"></iframe>
+    </section>
+    <section class="lesson-step">
+      <h2>Pinnwand D · Ende des Ersten Weltkriegs</h2>
+      <p class="board-instructions">Gruppe D: Veröffentlicht euren Erinnerungszettel. Die anderen Paare ergänzen einen begründeten Kommentar.</p>
+      <iframe class="board-frame" title="Pinnwand: Ende des Ersten Weltkriegs" loading="lazy" src="https://herrpietzsch.github.io/Unterrichtstools/pinnwand.html?board=waffenstillstand-1918&comments=1&title=Waffenstillstand%201918&label=Fall%20D"></iframe>
+    </section>
+    <section class="lesson-step">
+      <h2>Pinnwand E · Che Guevara</h2>
+      <p class="board-instructions">Gruppe E: Veröffentlicht euren Erinnerungszettel. Die anderen Paare ergänzen einen begründeten Kommentar.</p>
+      <iframe class="board-frame" title="Pinnwand: Che Guevara als Bildikone" loading="lazy" src="https://herrpietzsch.github.io/Unterrichtstools/pinnwand.html?board=che-guevara&comments=1&title=Che%20Guevara&label=Fall%20E"></iframe>
+    </section>
+    <section class="lesson-step">
+      <h2>Pinnwand F · 11. September 2001</h2>
+      <p class="board-instructions">Gruppe F: Veröffentlicht euren Erinnerungszettel. Die anderen Paare ergänzen einen begründeten Kommentar.</p>
+      <iframe class="board-frame" title="Pinnwand: 11. September 2001" loading="lazy" src="https://herrpietzsch.github.io/Unterrichtstools/pinnwand.html?board=911&comments=1&title=11.%20September%202001&label=Fall%20F"></iframe>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Galeriegang: prüfen, kommentieren, weiterdenken</h2>
+      <ol class="task-list">
+        <li>Stelle den Erinnerungswandel eures Falls in höchstens zwei Minuten vor. Nenne den Wendepunkt, zwei Belege, drei Fachbegriffe und das Identitätsangebot. (PA. 12 Min.)</li>
+        <li>Kommentiere den Beitrag eines anderen Falls: Ergänze eine fehlende Perspektive oder stelle eine fachlich begründete Rückfrage. (EA. 6 Min.)</li>
+        <li>Vergleicht anschließend zwei Pinnwandbeiträge. Beurteilt, welcher Beitrag den Wandel der Erinnerung multiperspektivischer und quellenkritisch überzeugender erklärt. (PA. 4 Min.)</li>
+      </ol>
+      <p class="key-note">Ein Kommentar ist keine Zustimmungspflicht: Er muss sich auf eine Aussage oder einen Beleg beziehen und die Deutung sachlich erweitern.</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Gemeinsame Sicherung: Was verändert Erinnerung?</h2>
+      <div class="quote-large">Erinnerungskultur bewahrt Vergangenheit und verändert zugleich ihre Bedeutung.</div>
+      <div class="three-col">
+        <article class="concept"><h3>Träger und Medien</h3><p>Familien, Staat, Initiativen, Museen, Denkmäler, Bilder, Filme und Rituale bestimmen mit, was sichtbar bleibt.</p></article>
+        <article class="concept"><h3>Funktion und Auswahl</h3><p>Erinnerung kann trauern, legitimieren, warnen, verbinden, ausgrenzen oder kommerzialisiert werden.</p></article>
+        <article class="concept"><h3>Identitätsangebot</h3><p>Deutungen schlagen vor, wer „wir“ sind. Sie können Zugehörigkeit stiften, aber auch Konflikte und blinde Flecken erzeugen.</p></article>
+      </div>
+      <ol class="task-list"><li>Formuliere eine gemeinsame Antwort auf die Stundenfrage. Beziehe dich auf zwei unterschiedliche Fälle und nutze mindestens drei Fachbegriffe. (UG. 5 Min.)</li></ol>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Abschlussurteil</h2>
+      <p class="quote-large">„Eine Erinnerungskultur ist dann demokratisch, wenn sie nicht nur ein gemeinsames Wir erzählt, sondern Widerspruch und unterschiedliche Erfahrungen sichtbar macht.“</p>
+      <ol class="task-list">
+        <li>Beurteile die Aussage anhand eines Falls. Entwickle ein kriteriengeleitetes Kurzurteil mit einem Quellenbeleg, einer sichtbaren und einer fehlenden Perspektive. (EA. 5 Min.)</li>
+        <li>Notiere abschließend einen Begriff, den du sicher anwenden kannst, und eine Frage, die in der nächsten Stunde weiterbearbeitet werden sollte. (EA. 2 Min.)</li>
+      </ol>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Materialien und fachliche Bezugspunkte</h2>
+      <ul>
+        <li>Jan Assmann: <em>Das kulturelle Gedächtnis. Schrift, Erinnerung und politische Identität in frühen Hochkulturen</em>, 1992; Theorieüberblick: bpb, „Medien und Erinnerung“.</li>
+        <li>Eberhard Schmitt: „Die Französische Revolution von 1789. Grundpositionen der Deutung“, <em>Aus Politik und Zeitgeschichte</em>, B 22/1989.</li>
+        <li>Matthias Neutzner: „Der 13. Februar 1945 im kollektiven Gedächtnis Dresdens“, <em>Deutschland Archiv</em>, bpb.</li>
+        <li>Stiftung Haus der Geschichte: LeMO und Tränenpalast; Daniel Biskup, Fotografien zur Transformationszeit.</li>
+        <li>Volksbund Deutsche Kriegsgräberfürsorge: Geschichte und Umdeutung des Volkstrauertages.</li>
+        <li>GHDI, International Center of Photography und Oxford Academic: Verbreitung und Kommerzialisierung des Che-Guevara-Bildes.</li>
+        <li>National September 11 Memorial & Museum: Gedenken, Zeugnisse und museale Darstellung.</li>
+      </ul>
+      <p class="source-note">Prüfe bei jeder Quelle: Wer spricht? Wann und in welchem Kontext? Für wen? Mit welchem Zweck? Was bleibt sichtbar, was wird ausgeblendet?</p>
+    </section>
+
+    <footer><a href="geschichtskultur.html">Zur Übersicht des Lernbereichs</a> · <a href="sequenzplan.html">Zum Sequenzplan</a> · <a href="index.html">Zur Kursübersicht</a></footer>
+  </main>
+
+  <div class="presentation-controls" data-present-controls hidden>
+    <button class="slide-button" type="button" data-slide-previous aria-label="Vorheriger Abschnitt">←</button>
+    <span class="slide-count" data-slide-count>1 / 20</span>
+    <button class="slide-button" type="button" data-slide-next aria-label="Nächster Abschnitt">→</button>
+    <button class="menu-button" type="button" data-present-stop>Beenden</button>
+  </div>
+  <div class="presentation-progress" data-progress hidden aria-hidden="true"><span data-progress-fill></span></div>
+</body>
+</html>

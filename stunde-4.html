@@ -51,6 +51,38 @@
     body.is-presenting .board-frame { height:65vh; }
     body.is-presenting .goal p, body.is-presenting .concept p, body.is-presenting .case-card p, body.is-presenting .station p { font-size:clamp(.9rem,1.15vw,1.15rem); }
     body.is-presenting .source-links a { font-size:.78rem; }
+
+    /* Lesbarkeit: größere Schrift und verlässlicher Kontrast auf allen Folien */
+    .lesson-step { color:#172b2b; }
+    .lesson-step p, .lesson-step li { color:#172b2b; font-size:clamp(1.15rem,1.55vw,1.6rem); line-height:1.55; }
+    .lesson-step h3 { color:#123b3b; font-size:clamp(1.2rem,1.7vw,1.75rem); line-height:1.25; }
+    .lesson-step .eyebrow { color:#174b4b; }
+    .lesson-step .goal, .lesson-step .concept, .lesson-step .case-card,
+    .lesson-step .station, .lesson-step .prompt-card { background:#fff; color:#172b2b; }
+    .lesson-step .goal p, .lesson-step .concept p, .lesson-step .case-card p,
+    .lesson-step .station p, .lesson-step .prompt-card p { color:#243b39; font-size:clamp(1.05rem,1.35vw,1.35rem); line-height:1.5; }
+    .lesson-step .tag { background:#eee5d4; color:#173d3a; font-size:1rem; }
+    .lesson-step .term { background:#e2ece9; color:#123b3b; font-size:1.05rem; }
+    .lesson-step .quote-large { color:#183d39; background:#f3eee4; line-height:1.45; }
+    .lesson-step .key-note { color:#263b38; background:#fff2c9; }
+    .lesson-step .source-note { color:#263b38; background:#f3eee4; }
+    .lesson-step .source-links a { color:#123b3b; background:#fff; border-color:#879994; font-size:1rem; line-height:1.35; }
+    .lesson-step .source-links a:hover { background:#e7efed; }
+    .lesson-step .task-list li::marker { color:#174b4b; font-weight:800; }
+    .lesson-step .board-instructions { color:#344d49; font-size:1.1rem; }
+    .lesson-step .memory-figure figcaption { color:#405652; font-size:1rem; }
+    .hero-slide .eyebrow { color:#f0d99c; }
+    body.is-presenting .lesson-step { color:#172b2b; }
+    body.is-presenting .lesson-step p, body.is-presenting .lesson-step li { font-size:clamp(1.15rem,1.55vw,1.65rem); }
+    body.is-presenting .lesson-step .goal p, body.is-presenting .lesson-step .concept p,
+    body.is-presenting .lesson-step .case-card p, body.is-presenting .lesson-step .station p,
+    body.is-presenting .lesson-step .prompt-card p { font-size:clamp(1.05rem,1.3vw,1.35rem); }
+    body.is-presenting .source-links a { color:#123b3b; font-size:1rem; }
+    @media(max-width:850px) {
+      .lesson-step p, .lesson-step li { font-size:1.1rem; }
+      .lesson-step .goal p, .lesson-step .concept p, .lesson-step .case-card p,
+      .lesson-step .station p, .lesson-step .prompt-card p { font-size:1rem; }
+    }
   </style>
 </head>
 <body>

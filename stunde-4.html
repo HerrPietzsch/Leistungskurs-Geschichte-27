@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#174b4b">
   <meta name="description" content="Unterrichtsstunde zu Erinnerungskultur, Gedächtnis und Identitätsangeboten an sechs kritischen Fallbeispielen.">
   <title>Erinnerung verändert sich · Montag, 14. Dezember 2026</title>
-  <link rel="stylesheet" href="site.css?v=20261207-canva-redesign-4">
-  <script src="site.js?v=20261207-toolbar-10" defer></script>
+  <link rel="stylesheet" href="site.css?v=20261213-contrast-review">
+  <script src="site.js?v=20261213-contrast-review" defer></script>
   <style>
     .lesson-step { background:var(--paper); }
     .lesson-step h2 { font-family:"League Spartan","DM Sans",sans-serif; letter-spacing:-.02em; }
@@ -158,6 +158,40 @@
     .lesson-step:not(.hero-slide) .source-links a { color:#123b3b !important; background:#fff !important; border-color:#687f79 !important; }
     .lesson-step.hero-slide { color:#fffaf0 !important; }
     .lesson-step.hero-slide h2,.lesson-step.hero-slide p,.lesson-step.hero-slide .eyebrow,.lesson-step.hero-slide .date-line { color:#fffaf0 !important; }
+
+    /* Helle Orange-/Beigeflächen: auch verschachtelte Texte explizit abdunkeln */
+    body.is-presenting .lesson-step:not(.hero-slide) .key-note,
+    body.is-presenting .lesson-step:not(.hero-slide) .key-note *,
+    .lesson-step:not(.hero-slide) .key-note,
+    .lesson-step:not(.hero-slide) .key-note * {
+      color:#173b35 !important; background-color:#f1e4c9 !important; text-shadow:none !important;
+    }
+    body.is-presenting .lesson-step:not(.hero-slide) .source-note,
+    body.is-presenting .lesson-step:not(.hero-slide) .source-note *,
+    .lesson-step:not(.hero-slide) .source-note,
+    .lesson-step:not(.hero-slide) .source-note * {
+      color:#173b35 !important; background-color:#f1e4c9 !important; text-shadow:none !important;
+    }
+    body.is-presenting .lesson-step:not(.hero-slide) .quote-large,
+    body.is-presenting .lesson-step:not(.hero-slide) .quote-large *,
+    .lesson-step:not(.hero-slide) .quote-large,
+    .lesson-step:not(.hero-slide) .quote-large * {
+      color:#173b35 !important; background-color:#f0e5d2 !important; text-shadow:none !important;
+    }
+    body.is-presenting .lesson-step:not(.hero-slide) .tag,
+    body.is-presenting .lesson-step:not(.hero-slide) .tag *,
+    .lesson-step:not(.hero-slide) .tag,
+    .lesson-step:not(.hero-slide) .tag * {
+      color:#173b35 !important; background-color:#e8dcc5 !important; text-shadow:none !important;
+    }
+    body.is-presenting .lesson-step:not(.hero-slide) h2,
+    .lesson-step:not(.hero-slide) h2 { color:#123b3b !important; text-shadow:none !important; }
+    body.is-presenting .lesson-step:not(.hero-slide) p,
+    body.is-presenting .lesson-step:not(.hero-slide) li,
+    .lesson-step:not(.hero-slide) p,
+    .lesson-step:not(.hero-slide) li { color:#203b38 !important; }
+    body.is-presenting .lesson-step:not(.hero-slide) .source-links a,
+    .lesson-step:not(.hero-slide) .source-links a { color:#123b3b !important; background:#fff !important; }
   </style>
 </head>
 <body>

@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#174b4b">
   <meta name="description" content="Unterrichtsstunde zu Erinnerungskultur, Gedächtnis und Identitätsangeboten an sechs kritischen Fallbeispielen.">
   <title>Erinnerung verändert sich · Montag, 14. Dezember 2026</title>
-  <link rel="stylesheet" href="site.css?v=20261213-contrast-review">
-  <script src="site.js?v=20261213-contrast-review" defer></script>
+  <link rel="stylesheet" href="site.css?v=20261213-readable-palette-2">
+  <script src="site.js?v=20261213-readable-palette-2" defer></script>
   <style>
     .lesson-step { background:var(--paper); }
     .lesson-step h2 { font-family:"League Spartan","DM Sans",sans-serif; letter-spacing:-.02em; }
@@ -192,6 +192,38 @@
     .lesson-step:not(.hero-slide) li { color:#203b38 !important; }
     body.is-presenting .lesson-step:not(.hero-slide) .source-links a,
     .lesson-step:not(.hero-slide) .source-links a { color:#123b3b !important; background:#fff !important; }
+  </style>
+
+  <style id="presentation-contrast-fix">
+    /* Lesbare Farben auf allen Inhaltsfolien, auch im Präsentationsmodus. */
+    .lesson-step:not(.hero-slide),
+    body.is-presenting .lesson-step.active:not(.hero-slide) {
+      background:#fbfaf7 !important;
+      color:#173b35 !important;
+    }
+    .lesson-step:not(.hero-slide) :is(h1,h2,h3,h4,p,li,blockquote,strong,em,a,span),
+    body.is-presenting .lesson-step.active:not(.hero-slide) :is(h1,h2,h3,h4,p,li,blockquote,strong,em,a,span) {
+      color:#173b35 !important;
+      text-shadow:none !important;
+    }
+    .lesson-step:not(.hero-slide) :is(.key-note,.source-note,.quote-large),
+    body.is-presenting .lesson-step.active:not(.hero-slide) :is(.key-note,.source-note,.quote-large) {
+      background:#f1e4c9 !important;
+      color:#173b35 !important;
+      border-color:#c8a86a !important;
+      text-shadow:none !important;
+    }
+    .lesson-step:not(.hero-slide) :is(.key-note,.source-note,.quote-large) *,
+    body.is-presenting .lesson-step.active:not(.hero-slide) :is(.key-note,.source-note,.quote-large) * {
+      color:#173b35 !important;
+      text-shadow:none !important;
+    }
+    .lesson-step:not(.hero-slide) .tag,
+    body.is-presenting .lesson-step.active:not(.hero-slide) .tag {
+      color:#173b35 !important;
+      background:#eee5d3 !important;
+      text-shadow:none !important;
+    }
   </style>
 </head>
 <body>

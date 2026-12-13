@@ -83,6 +83,28 @@
       .lesson-step .goal p, .lesson-step .concept p, .lesson-step .case-card p,
       .lesson-step .station p, .lesson-step .prompt-card p { font-size:1rem; }
     }
+
+    /* Zweite Lesbarkeitsrunde: Präsentationsschrift auf Distanz */
+    .lesson-step { color:#142f2d !important; }
+    .lesson-step p, .lesson-step li { color:#142f2d !important; font-size:clamp(1.35rem,1.9vw,2rem) !important; line-height:1.55; }
+    .lesson-step h2 { color:#103d3b !important; font-size:clamp(2rem,4.2vw,3.8rem) !important; }
+    .lesson-step h3 { color:#123b3b !important; font-size:clamp(1.45rem,2.1vw,2.05rem) !important; }
+    .lesson-step .goal p,.lesson-step .concept p,.lesson-step .case-card p,.lesson-step .station p,.lesson-step .prompt-card p { color:#243b39 !important; font-size:clamp(1.2rem,1.6vw,1.65rem) !important; line-height:1.52; }
+    .lesson-step .eyebrow,.lesson-step .date-line { color:#174b4b !important; }
+    .lesson-step .tag { color:#123b3b !important; background:#e9dfcc !important; font-size:1.12rem !important; }
+    .lesson-step .term { color:#123b3b !important; background:#dfeae6 !important; font-size:1.15rem !important; }
+    .lesson-step .quote-large { color:#143b38 !important; background:#f0e9dc !important; font-size:clamp(1.5rem,2.2vw,2.25rem) !important; }
+    .lesson-step .key-note,.lesson-step .source-note { color:#243b39 !important; background:#f5eddb !important; font-size:1.15rem !important; }
+    .lesson-step .source-links a { color:#103d3b !important; background:#fff !important; font-size:1.12rem !important; border-color:#647f79 !important; }
+    .hero-slide { background:linear-gradient(115deg,rgba(8,34,32,.96),rgba(12,48,44,.86)),url("history-collage.webp") center/cover !important; color:#fff !important; }
+    .hero-slide h2,.hero-slide .lead,.hero-slide .eyebrow,.hero-slide .date-line { color:#fff !important; }
+    body.is-presenting .lesson-step p,body.is-presenting .lesson-step li { font-size:clamp(1.35rem,1.9vw,2rem) !important; }
+    body.is-presenting .lesson-step .goal p,body.is-presenting .lesson-step .concept p,body.is-presenting .lesson-step .case-card p,body.is-presenting .lesson-step .station p,body.is-presenting .lesson-step .prompt-card p { font-size:clamp(1.2rem,1.6vw,1.65rem) !important; }
+    body.is-presenting .source-links a { font-size:1.12rem !important; }
+    @media(max-width:850px) {
+      .lesson-step p,.lesson-step li { font-size:1.2rem !important; }
+      .lesson-step .goal p,.lesson-step .concept p,.lesson-step .case-card p,.lesson-step .station p,.lesson-step .prompt-card p { font-size:1.08rem !important; }
+    }
   </style>
 </head>
 <body>

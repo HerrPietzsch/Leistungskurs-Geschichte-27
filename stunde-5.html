@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174b4b">
+  <meta name="description" content="Unterrichtsstunde zu Napoleon als Identitätsangebot und zum Beginn der Themenfolge deutsch-polnischer Feindbilder.">
+  <title>Erinnerung zwischen Identität und Feindbild · Freitag, 18. Dezember 2026</title>
+  <link rel="stylesheet" href="site.css?v=20261214-friday-lesson">
+  <script src="site.js?v=20261214-toolbar" defer></script>
+  <style>
+    .lesson-step { color:#173b35; background:#fbfaf7; }
+    .lesson-step h2 { color:#123b3b; font-family:"League Spartan","DM Sans",sans-serif; font-size:clamp(2rem,4vw,3.35rem); letter-spacing:-.02em; }
+    .lesson-step p,.lesson-step li { color:#203b38; font-size:clamp(1.15rem,1.65vw,1.72rem); line-height:1.5; }
+    .lesson-step h3 { color:#123b3b; font-size:clamp(1.25rem,1.9vw,1.8rem); }
+    .hero-slide { color:#fffaf0; background:linear-gradient(115deg,rgba(8,34,32,.96),rgba(12,48,44,.84)),url("history-collage.webp") center/cover; }
+    .hero-slide h2,.hero-slide p,.hero-slide .eyebrow { color:#fffaf0!important; }
+    .hero-slide h2 { max-width:1100px; font-size:clamp(2.6rem,6.1vw,5.8rem)!important; text-shadow:0 3px 18px rgba(0,0,0,.68); }
+    .hero-slide .lead { max-width:1100px; font-size:clamp(1.3rem,2.4vw,2.1rem); }
+    .eyebrow { color:#174b4b; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+    .two-col,.three-col { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1rem 0; }
+    .three-col { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .source-card,.prompt-card,.concept,.goal,.media-card { padding:clamp(1rem,2vw,1.6rem); border:1px solid #d6dfdb; border-radius:18px; background:#fff; box-shadow:0 10px 24px rgba(24,52,48,.06); }
+    .source-card h3,.concept h3,.goal h3,.media-card h3 { margin:.2rem 0 .7rem; }
+    .source-card p,.concept p,.goal p,.media-card p { margin:.25rem 0; font-size:clamp(1rem,1.35vw,1.4rem); }
+    .tag { display:inline-block; padding:.3rem .72rem; border-radius:999px; background:#e9dfcc; color:#173b35; font-weight:800; }
+    .quote-large { padding:1.2rem 1.5rem; border-left:6px solid #9b7438; border-radius:0 18px 18px 0; background:#f0e5d2; color:#173b35; font-size:clamp(1.35rem,2.15vw,2.1rem); line-height:1.45; font-weight:700; }
+    .task-list li { margin:.7rem 0; padding-left:.2rem; }
+    .task-list li::marker { color:#174b4b; font-weight:800; }
+    .key-note,.source-note { padding:.9rem 1.1rem; border-radius:14px; background:#f1e4c9; color:#173b35!important; }
+    .source-note { font-size:clamp(.95rem,1.2vw,1.2rem)!important; }
+    .source-links { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:.85rem; }
+    .source-links a { display:inline-block; padding:.55rem .8rem; border:1px solid #718a83; border-radius:11px; background:#fff; color:#123b3b; font-weight:750; }
+    .source-links a:hover { background:#e7efed; }
+    .image-panel { margin:1rem 0; padding:.8rem; border:1px solid #d6dfdb; border-radius:18px; background:#fff; }
+    .image-panel img { display:block; width:100%; max-height:58vh; margin:auto; object-fit:contain; background:#eeece6; border-radius:12px; }
+    .image-panel figcaption { margin-top:.65rem; color:#405652; font-size:1rem; line-height:1.4; }
+    .cover-panel img { max-height:62vh; }
+    .comparison-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1rem 0; }
+    .comparison-grid article { padding:1rem 1.2rem; border-radius:16px; background:#e9efec; }
+    .comparison-grid h3 { margin:.15rem 0 .5rem; }
+    .number-chip { display:inline-grid; place-items:center; min-width:2.1rem; height:2.1rem; padding:0 .45rem; margin-right:.45rem; border-radius:50%; background:#174b4b; color:#fff; font-weight:800; }
+    .lesson-step .citation { color:#405652!important; font-size:.96rem!important; }
+    .present-button { font-size:1.05rem; padding:13px 22px; }
+    @media(max-width:850px) {
+      .two-col,.three-col,.comparison-grid { grid-template-columns:1fr; }
+      .image-panel img { max-height:48vh; }
+      .lesson-step p,.lesson-step li { font-size:1.12rem; }
+    }
+    body.is-presenting .lesson-step:not(.hero-slide) { background:#fbfaf7!important; color:#173b35!important; }
+    body.is-presenting .lesson-step:not(.hero-slide) :is(h1,h2,h3,p,li,strong,em,a,span,figcaption) { color:#203b38; text-shadow:none; }
+    body.is-presenting .lesson-step:not(.hero-slide) h2,body.is-presenting .lesson-step:not(.hero-slide) h3 { color:#123b3b!important; }
+    body.is-presenting .lesson-step:not(.hero-slide) .key-note,body.is-presenting .lesson-step:not(.hero-slide) .source-note,
+    body.is-presenting .lesson-step:not(.hero-slide) .key-note *,body.is-presenting .lesson-step:not(.hero-slide) .source-note * { color:#173b35!important; background-color:#f1e4c9!important; }
+    body.is-presenting .lesson-step:not(.hero-slide) .source-card,body.is-presenting .lesson-step:not(.hero-slide) .prompt-card,
+    body.is-presenting .lesson-step:not(.hero-slide) .concept,body.is-presenting .lesson-step:not(.hero-slide) .goal,
+    body.is-presenting .lesson-step:not(.hero-slide) .media-card { background:#fff!important; color:#203b38!important; }
+    body.is-presenting .lesson-step:not(.hero-slide) .source-card p,body.is-presenting .lesson-step:not(.hero-slide) .concept p,
+    body.is-presenting .lesson-step:not(.hero-slide) .goal p,body.is-presenting .lesson-step:not(.hero-slide) .media-card p { color:#203b38!important; }
+    body.is-presenting .lesson-step:not(.hero-slide) .quote-large { color:#173b35!important; background:#f0e5d2!important; }
+    @media(max-width:850px) {
+      body.is-presenting .lesson-step p,body.is-presenting .lesson-step li { font-size:1.1rem!important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <button class="menu-button" type="button" data-menu-toggle aria-controls="siteNav" aria-expanded="false">Menü</button>
+    <a class="topbar-title" href="index.html">Leistungskurs Geschichte</a>
+    <span class="topbar-spacer"></span><span class="topbar-crumb">Lernbereich 2 · Jahrgangsstufe 12</span>
+  </div>
+  <nav class="sidebar" id="siteNav" aria-label="Hauptnavigation" hidden>
+    <p class="sidebar-title">Kursnavigation</p>
+    <a href="index.html">Kursübersicht</a><a href="lern.html">Lernbereiche</a>
+    <a href="geschichtskultur.html">Aktueller Lernbereich</a><a href="sequenzplan.html">Sequenzplan</a>
+    <a href="stunde-1.html">Fr., 04.12.2026 · Geschichte, Erinnerung und Identität</a>
+    <a href="stunde-2.html">Mo., 07.12.2026 · Geschichtskultur, Erinnerung und Identität</a>
+    <a href="stunde-3.html">Fr., 11.12.2026 · Napoleon zwischen Revolution und Kaiserreich</a>
+    <a href="stunde-4.html">Mo., 14.12.2026 · Erinnerungskultur im Wandel</a>
+    <a href="stunde-5.html" aria-current="page">Fr., 18.12.2026 · Erinnerung zwischen Identität und Feindbild</a>
+    <a href="abitur2027.html">Abitur 2027</a><a href="lexikon.html">Lexikon</a>
+  </nav>
+
+  <main class="page page-narrow">
+    <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="geschichtskultur.html">Lernbereich 2</a><span>›</span><span>18. Dezember 2026</span></nav>
+    <header class="hero page-hero">
+      <div class="hero-copy"><p class="eyebrow">Freitag · 18. Dezember 2026 · Lernbereich 2</p><h1>Erinnerung zwischen Identität und Feindbild</h1><p>Napoleon, populäre Geschichtsbilder und deutsch-polnische Deutungen</p></div>
+    </header>
+    <div class="lesson-toolbar">
+      <p>Analysiere Darstellungen und Quellen. Halte deine Bildbelege und Deutungen auf dem iPad fest.</p>
+      <button class="present-button" type="button" data-present-start>Präsentation starten</button>
+    </div>
+
+    <section class="lesson-step hero-slide">
+      <p class="eyebrow">Lernbereich 2 · Geschichtskultur und Identitätsbildung</p>
+      <h2>Erinnerung zwischen Identität und Feindbild</h2>
+      <p class="lead">Wie wird Geschichte zur Grundlage von Identität – und wann dient sie der Abgrenzung?</p>
+      <p class="lead">Freitag, 18. Dezember 2026</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Ein Spielcover als Napoleonbild</h2>
+      <figure class="image-panel cover-panel">
+        <img src="https://cdn.mobygames.com/covers/6626122-napoleon-total-war-windows-front-cover.jpg" alt="Cover von Napoleon: Total War: Porträt Napoleons in Uniform vor einem dramatischen Himmel und Soldaten im Hintergrund">
+        <figcaption>Covermotiv von <em>Napoleon: Total War</em> (PC, 2010). Bildnachweis: MobyGames; das Cover ist ein Produkt der heutigen Popkultur.</figcaption>
+      </figure>
+      <div class="source-links"><a href="https://www.mobygames.com/game/45432/napoleon-total-war/cover/group-91005/cover-248237/" target="_blank" rel="noopener">Coverquelle öffnen</a></div>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Dein erster Eindruck</h2>
+      <ol class="task-list">
+        <li>Beschreibe die Darstellung Napoleons und analysiere, welches Bild des Herrschers und seiner Zeit das Cover vermittelt. Beziehe Gestaltung, Symbole und vermutete Zielgruppe ein. (PA. 5 Min.)</li>
+      </ol>
+      <p class="key-note"><strong>Arbeite mit Bildbelegen:</strong> Welche Details tragen deine Deutung? Was zeigt das Cover deutlich – und was bleibt außerhalb des Bildes?</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Stundenfrage und Zielorientierung</h2>
+      <p class="quote-large">Wie wird Geschichte zur Grundlage von Identität – und wann dient sie der Abgrenzung?</p>
+      <div class="three-col">
+        <article class="goal"><span class="tag">Wissen</span><h3>Erinnerungen unterscheiden</h3><p>Du kennst gegensätzliche Deutungen Napoleons und Beispiele für deutsch-polnische Feindbilder.</p></article>
+        <article class="goal"><span class="tag">Kompetenz</span><h3>Deutungen analysieren</h3><p>Du analysierst Bilder und Medien, vergleichst wissenschaftliche Positionen und belegst deine Ergebnisse.</p></article>
+        <article class="goal"><span class="tag">Werte</span><h3>Feindbilder reflektieren</h3><p>Du prüfst kritisch, wie Darstellungen ein „Wir“ und ein „Die“ erzeugen und welche Folgen solche Abgrenzungen haben.</p></article>
+      </div>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Zwei gegensätzliche Napoleon-Erinnerungen</h2>
+      <p>Die Forschung untersucht nicht nur, was Napoleon tat, sondern auch, wie seine Figur für politische Gegenwarten gedeutet wurde.</p>
+      <div class="two-col">
+        <article class="source-card">
+          <span class="tag">Frankreich · Napoleon-Legende</span>
+          <h3>Sudhir Hazareesingh</h3>
+          <p>Für viele Anhänger wurde Napoleon nach 1815 zum Symbol nationaler Selbstbehauptung. Die Erinnerung an ihn verband Patriotismus und nationale Einheit mit Motiven der Revolution, etwa dem Anspruch auf politische Freiheit und Souveränität.</p>
+          <p class="citation"><em>Memory, Legend and Politics: Napoleonic Patriotism in the Restoration Era</em>, 2006.</p>
+        </article>
+        <article class="source-card">
+          <span class="tag">Großbritannien · „Black Legend“</span>
+          <h3>Simon Burrows</h3>
+          <p>Burrows untersucht die anti-napoleonische Gegenerzählung. Sie stellte Napoleon als verabscheuungswürdigen Tyrannen und Kriegstreiber dar. Auch diese Erzählung war politisch geprägt; einzelne Gräuelberichte müssen quellenkritisch geprüft werden.</p>
+          <p class="citation"><em>The Black Legend of Napoleon</em>, 2006.</p>
+        </article>
+      </div>
+      <div class="source-links">
+        <a href="https://journals.sagepub.com/doi/10.1177/1474885106059069" target="_blank" rel="noopener">Hazareesingh · Forschungstext</a>
+        <a href="https://researchers.westernsydney.edu.au/en/publications/the-black-legend-of-napoleon/" target="_blank" rel="noopener">Burrows · Forschungstext</a>
+      </div>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Erinnerungsbilder vergleichen</h2>
+      <ol class="task-list">
+        <li>Vergleiche beide Deutungen nach Napoleonbild, Bezug auf die Revolution, politischer Funktion und ausgeblendeten Aspekten. Belege deine Ergebnisse mit Aussagen aus den Forschungstexten. (PA. 8 Min.)</li>
+      </ol>
+      <p class="key-note"><strong>Achte auf den Entstehungskontext:</strong> Die Napoleon-Legende nach 1815 in Frankreich und die britische Gegenerzählung entstanden in unterschiedlichen politischen Situationen. Vergleiche deshalb auch ihre jeweiligen Urheber und Adressaten.</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Was erzählt das Spielcover?</h2>
+      <p>Vergleicht eure Analyse des Covers mit den wissenschaftlich untersuchten Napoleonbildern.</p>
+      <ol class="task-list">
+        <li>Ordne das Cover einer der beiden Erinnerungserzählungen zu oder zeige, wo es eine eigene Mischung erzeugt. Begründe deine Einordnung mit zwei konkreten Bildelementen. (UG. 5 Min.)</li>
+      </ol>
+      <p class="quote-large">Ein populäres Geschichtsbild erzählt nicht nur von Vergangenheit. Es zeigt auch, was eine Gegenwart an dieser Vergangenheit interessant oder nützlich findet.</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Vom Identitätsangebot zum Feindbild</h2>
+      <p class="quote-large">Wenn eine Gemeinschaft ihre Geschichte erzählt, kann sie Zugehörigkeit stiften. Sie kann aber auch andere Gruppen als Gegenbild markieren.</p>
+      <p>Der Lehrplan führt deshalb von Napoleon als französischem Identitätsangebot zum Themenfeld **Identität durch Abgrenzung**: den deutsch-polnischen Feindbildern.</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Ein Medienbeispiel: die Polenwitze der 1990er-Jahre</h2>
+      <p>Die <em>Harald Schmidt Show</em> machte Mitte der 1990er-Jahre wiederkehrende Polenwitze bekannt. Die bpb beschreibt Proteste und die spätere Einstellung des „täglichen Polenwitzes“ nach einem Gespräch mit dem polnischen Botschafter.</p>
+      <div class="quote-large">„Die Sache mit den Witzen über Polen bezog sich ja nur darauf, daß Autos geklaut werden.“</div>
+      <p class="citation">Harald Schmidt im Interview mit Günter Gaus, rbb, 14. März 2001. Der Satz ist eine spätere Erklärung des Entertainers, keine zeitgleiche Begründung aus der Sendung.</p>
+      <div class="source-links">
+        <a href="https://www.rbb-online.de/zurperson/interview_archiv/schmidt_harald.html" target="_blank" rel="noopener">rbb · Interviewtranskript</a>
+        <a href="https://www.bpb.de/themen/europaeische-geschichte/deutsch-polnische-beziehungen/39765/deutsch-polnische-klischees-in-den-medien/" target="_blank" rel="noopener">bpb · Deutsch-polnische Klischees in den Medien</a>
+      </div>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Medienanalyse: Wer lacht über wen?</h2>
+      <ol class="task-list">
+        <li>Analysiere Schmidts Erklärung. Arbeite heraus, welches Vorurteil sie voraussetzt und wie eine konkrete Straftat auf eine ganze nationale Gruppe übertragen wird. (EA. 4 Min.)</li>
+        <li>Beurteile, ob die Bezeichnung als „Witz“ die Wirkung eines solchen Medienbeitrags verändert. Beziehe Reichweite, Wiederholung, Publikum und die Reaktion aus Polen ein. (PA. 5 Min.)</li>
+      </ol>
+      <p class="key-note">Unterscheide zwischen einem konkreten Kriminalitätsfall und einer pauschalen Aussage über Menschen aus einem Land. Analysiere den Mechanismus der Darstellung, ohne das Vorurteil selbst zu übernehmen.</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Der erste historische Anker: Grunwald 1410</h2>
+      <div class="two-col">
+        <article class="concept"><span class="tag">Ereignisgeschichte</span><h3>Ein mittelalterlicher Konflikt</h3><p>1410 besiegte ein polnisch-litauisches Heer den Deutschen Orden. Die beteiligten Mächte waren keine modernen Nationalstaaten.</p></article>
+        <article class="concept"><span class="tag">Erinnerungsgeschichte</span><h3>Spätere nationale Deutungen</h3><p>Erst spätere Generationen machten die Schlacht zu einem zentralen Symbol nationaler Selbstbehauptung und deutsch-polnischer Gegnerschaft.</p></article>
+      </div>
+      <p class="key-note"><strong>Wichtig:</strong> Übertrage heutige Vorstellungen von „Deutschland“ und „Polen“ nicht rückwirkend auf das Jahr 1410.</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Eine polnische Erinnerung: Matejkos Gemälde</h2>
+      <figure class="image-panel">
+        <img src="https://lh3.googleusercontent.com/ci/AL18g_To-5-286ZHrntdeKd6lmqUmHH4DwrZcyqQWkDtRsQV9tCbFOj7GU0lAF-YgazPgMbfcI8K5Dg=w2400" alt="Jan Matejkos großformatiges Gemälde Schlacht bei Grunwald aus dem Jahr 1878 mit kämpfenden Rittern und dem litauischen Großfürsten Vytautas im Zentrum">
+        <figcaption>Jan Matejko, <em>Schlacht bei Grunwald</em>, 1878. Entstanden während der Teilungen Polens; das Bild sollte den Glauben an eine Zukunft des Landes stärken. Nationalmuseum Warschau.</figcaption>
+      </figure>
+      <div class="source-links"><a href="https://artsandculture.google.com/asset/wd/yQEtkzYwQKWu8w" target="_blank" rel="noopener">Google Arts & Culture · Nationalmuseum Warschau</a></div>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Eine deutsche Erinnerung: Tannenberg 1914</h2>
+      <div class="two-col">
+        <article class="source-card">
+          <span class="tag">1914 · Ereignis</span>
+          <h3>Der deutsche Sieg über Russland</h3>
+          <p>Die deutsche Armee besiegte 1914 russische Truppen in Ostpreußen. Die Schlacht fand nicht 1410 statt und richtete sich militärisch nicht gegen Polen.</p>
+        </article>
+        <article class="source-card">
+          <span class="tag">Erinnerungspolitik</span>
+          <h3>Die symbolische Namenswahl</h3>
+          <p>Die Bezeichnung „Tannenberg“ stellte einen Bezug zur Niederlage des Deutschen Ordens von 1410 her. Der Sieg von 1914 konnte dadurch als symbolische Rache und als Kampf gegen „das Slawentum“ gedeutet werden.</p>
+        </article>
+      </div>
+      <p class="citation">John Zimmermann, Zentrum für Militärgeschichte und Sozialwissenschaften der Bundeswehr: <em>Tannenberg 1914</em>.</p>
+      <div class="source-links"><a href="https://zms.bundeswehr.de/de/publikationen-ueberblick/zmsbw-publikationen-zaw-tannenberg-5324186" target="_blank" rel="noopener">ZMSBw · Tannenberg 1914</a></div>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Grunwald und Tannenberg vergleichen</h2>
+      <ol class="task-list">
+        <li>Analysiere Matejkos Gemälde als Erinnerungszeugnis: Untersuche Bildgestaltung, Figuren und Wirkung. Arbeite heraus, welches polnische Identitätsangebot das Bild im Kontext der Teilungen Polens macht. (PA. 6 Min.)</li>
+        <li>Vergleiche damit die deutsche Deutung von Tannenberg 1914. Erläutere, wie die Erinnerung an 1410 für die Deutung des Sieges über Russland genutzt wurde. (PA. 5 Min.)</li>
+      </ol>
+      <p class="key-note"><strong>Prüfe deine Deutung:</strong> Welche konkrete Quelle belegt die Aussage über die Bildwirkung? Welche spätere politische Deutung wird an das mittelalterliche Ereignis herangetragen?</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Sicherung: Wie entstehen Feindbilder?</h2>
+      <div class="three-col">
+        <article class="concept"><h3>Auswahl</h3><p>Vergangenheit wird auf wenige Ereignisse, Figuren und Symbole verdichtet.</p></article>
+        <article class="concept"><h3>Abgrenzung</h3><p>Ein positives „Wir“ entsteht durch ein negativ markiertes „Die“.</p></article>
+        <article class="concept"><h3>Aktualisierung</h3><p>Ältere Erinnerungen werden für Konflikte und Ziele der Gegenwart umgedeutet.</p></article>
+      </div>
+      <ol class="task-list">
+        <li>Formuliere eine begründete Antwort auf die Stundenfrage. Beziehe Napoleon und Grunwald/Tannenberg ein und nutze die Begriffe Erinnerungskultur, Identitätsangebot und Feindbild. (EA. 4 Min.)</li>
+      </ol>
+      <p class="key-note">Ausblick: Als Nächstes untersucht ihr die polnischen Teilungen und ihre Bedeutung für die Entstehung deutsch-polnischer Feindbilder.</p>
+    </section>
+
+    <section class="lesson-step">
+      <h2>Materialien und fachliche Bezugspunkte</h2>
+      <ul>
+        <li>Sudhir Hazareesingh: „Memory, Legend and Politics: Napoleonic Patriotism in the Restoration Era“, 2006.</li>
+        <li>Simon Burrows: „The Black Legend of Napoleon“, 2006.</li>
+        <li>Bundeszentrale für politische Bildung: „Deutsch-polnische Klischees in den Medien“.</li>
+        <li>rbb: Interview mit Harald Schmidt und Günter Gaus, 14. März 2001.</li>
+        <li>Nationalmuseum Warschau / Google Arts & Culture: Jan Matejko, <em>Schlacht bei Grunwald</em>, 1878.</li>
+        <li>John Zimmermann, ZMSBw: <em>Tannenberg 1914. Der Erste Weltkrieg in Ostpreußen</em>, 2021.</li>
+      </ul>
+      <p class="source-note">Prüfe bei jeder Darstellung: Wer deutet? Wann und in welchem Kontext? Für wen? Mit welcher Funktion? Was wird sichtbar – und was bleibt ausgeblendet?</p>
+    </section>
+
+    <footer><a href="geschichtskultur.html">Zur Übersicht des Lernbereichs</a> · <a href="sequenzplan.html">Zum Sequenzplan</a> · <a href="index.html">Zur Kursübersicht</a></footer>
+  </main>
+
+  <div class="presentation-controls" data-present-controls hidden>
+    <button class="slide-button" type="button" data-slide-previous aria-label="Vorheriger Abschnitt">←</button>
+    <span class="slide-count" data-slide-count>1 / 15</span>
+    <button class="slide-button" type="button" data-slide-next aria-label="Nächster Abschnitt">→</button>
+    <button class="menu-button" type="button" data-present-stop>Beenden</button>
+  </div>
+  <div class="presentation-progress" data-progress hidden aria-hidden="true"><span data-progress-fill></span></div>
+</body>
+</html>

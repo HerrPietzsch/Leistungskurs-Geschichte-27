@@ -35,6 +35,15 @@
     .source-index { margin-top:1rem; padding:1rem 1.2rem; border:1px solid #d6dfdb; border-radius:14px; background:#fff; }
     .source-index li { margin:.35rem 0; overflow-wrap:anywhere; }
     .source-index a { color:#123b3b; text-decoration:underline; text-underline-offset:.15em; }
+    .org-table-wrap { width:100%; overflow:auto; margin:1rem 0; border:1px solid #d6dfdb; border-radius:14px; background:#fff; }
+    .org-table { width:100%; border-collapse:collapse; font-size:clamp(.85rem,1.05vw,1.08rem); line-height:1.28; }
+    .org-table th,.org-table td { padding:.48rem .52rem; border-bottom:1px solid #d6dfdb; text-align:left; vertical-align:top; }
+    .org-table th { background:#e6eeea; color:#123b3b; font-size:.94em; }
+    .org-table tr:last-child td { border-bottom:0; }
+    .org-time { padding:.7rem 1rem; border-radius:12px; background:#e9efec; font-weight:700; }
+    body.is-presenting .org-table { font-size:clamp(.7rem,.83vw,.9rem); }
+    body.is-presenting .org-table th,body.is-presenting .org-table td { padding:.33rem .36rem; }
+    @media(max-width:850px) { .org-table { min-width:900px; } }
     .image-panel { margin:1rem 0; padding:.8rem; border:1px solid #d6dfdb; border-radius:18px; background:#fff; }
     .image-panel img { display:block; width:100%; max-height:58vh; margin:auto; object-fit:contain; background:#eeece6; border-radius:12px; }
     .image-panel figcaption { margin-top:.65rem; color:#405652; font-size:1rem; line-height:1.4; }
@@ -66,6 +75,8 @@
     body.is-presenting .lesson-step .citation,
     body.is-presenting .lesson-step .image-panel figcaption { font-size:.72rem!important; line-height:1.3!important; }
     body.is-presenting .lesson-step .source-index { font-size:.78rem; }
+    body.is-presenting .org-slide .org-table { font-size:clamp(.68rem,.78vw,.82rem); }
+    body.is-presenting .org-slide .org-table th,body.is-presenting .org-slide .org-table td { padding:.27rem .3rem; }
 
     @media(max-width:850px) {
       body.is-presenting .lesson-step p,body.is-presenting .lesson-step li { font-size:1.1rem!important; }
@@ -124,6 +135,39 @@
       <p class="key-note"><strong>Arbeite mit Bildbelegen:</strong> Welche Details tragen deine Deutung? Was zeigt das Cover deutlich – und was bleibt außerhalb des Bildes?</p>
     </section>
 
+<section class="lesson-step org-slide">
+      <h2>Organisation: Exkursion ins Militärhistorische Museum</h2>
+      <div class="two-col">
+        <article class="source-card"><span class="tag">Treffpunkt</span><h3>10:00 Uhr</h3><p>Treff im Militärhistorischen Museum der Bundeswehr.</p></article>
+        <article class="source-card"><span class="tag">Führungsbeginn</span><h3>10:30 Uhr</h3><p>Bitte rechtzeitig am vereinbarten Treffpunkt sein.</p></article>
+      </div>
+      <p class="quote-large">Im Anschluss an die Führung folgt eine kurze Quellenarbeit.</p>
+      <ol class="task-list"><li>Wähle ein Exponat oder Dokument aus der Führung. Beschreibe es und untersuche Entstehung, Urheber, Adressaten, Aussage und Grenzen als historische Quelle. (PA. 10 Min.)</li></ol>
+    </section>
+    <section class="lesson-step org-slide">
+      <h2>Weihnachtstag: Zeiten und Aufsichten</h2>
+      <div class="three-col">
+        <article class="goal"><span class="tag">8:10–8:55 Uhr</span><h3>Zeugnisausgabe</h3><p>Anschließend beginnen die Angebote der Klassen.</p></article>
+        <article class="goal"><span class="tag">9:00–10:10 Uhr</span><h3>1. Aufsichtszeit</h3><p>Die eingeteilten Schülerinnen und Schüler übernehmen die Aufsicht.</p></article>
+        <article class="goal"><span class="tag">10:10–11:20 Uhr</span><h3>2. Aufsichtszeit</h3><p>Wechsel gemäß Zuordnung in der Übersicht.</p></article>
+      </div>
+      <p class="key-note"><strong>3. Aufsichtszeit:</strong> 11:20–12:30 Uhr. Die folgenden Folien zeigen die vollständige Einteilung nach Klassen.</p>
+    </section>
+    <section class="lesson-step org-slide">
+      <h2>Aufsichten · Klassen 6 und 7</h2>
+      <p class="org-time">Zeugnisausgabe: 8:10–8:55 Uhr · Aufsichten: 9:00–10:10 Uhr | 10:10–11:20 Uhr | 11:20–12:30 Uhr</p>
+      <div class="org-table-wrap"><table class="org-table"><thead><tr><th>Klasse</th><th>Leitung / Stellv.</th><th>Angebot</th><th>Raum</th><th>9:00–10:10</th><th>10:10–11:20</th><th>11:20–12:30</th></tr></thead><tbody><tr><td>6a</td><td>Greiser</td><td>Plätzchen / Kuchen</td><td>Foyer</td><td>Nina A.B.</td><td>Lea P.</td><td>Anna-Maria M.</td></tr><tr><td>6b</td><td>Heinsdorf</td><td>Dosenwerfen</td><td>Foyer</td><td>Lena B.</td><td>Zoe S.</td><td>Elias N.</td></tr><tr><td>6c</td><td>Salzmann</td><td>Gebrannte Mandeln + Süßes</td><td>126</td><td>Stefan B.</td><td>Ben S.</td><td>Arissa R.</td></tr><tr><td>6d</td><td>Müller, T</td><td>Weihnachtliches Theater</td><td>247/248</td><td>Tom D.</td><td>Lucy T.</td><td>Hannah S.</td></tr><tr><td>6e</td><td>Graduszewki</td><td>Kneipenquiz</td><td>235</td><td>Elea G.</td><td>Hoang V.</td><td>Laura S.</td></tr><tr><td>6f</td><td>Angermann</td><td>—</td><td>122</td><td>Amalia H.</td><td>Jolina W.</td><td>Joel S.</td></tr><tr><td>7a</td><td>Mitrano</td><td>Wer wird Millionär?</td><td>136</td><td>Florian J.</td><td>Liana B.</td><td>Johanna V.</td></tr><tr><td>7b</td><td>Hoffmann</td><td>Schoko-Obstspieße</td><td>138</td><td>Johann K.</td><td>Sarah B.</td><td>Nico A.</td></tr><tr><td>7c</td><td>Steinert</td><td>Stadt Land Vollpfosten</td><td>139</td><td>Arthur K.</td><td>Ruby D.</td><td>Sam D.</td></tr><tr><td>7d</td><td>Zippack</td><td>Weihnachtliches Kurzkino</td><td>141</td><td>Karl L.</td><td>Laura F.</td><td>Mika G.</td></tr><tr><td>7e</td><td>Müller</td><td>Glücksrad, Lose, Sportlich</td><td>125</td><td>Luzie M.</td><td>Fabia K.</td><td>Willi G.</td></tr><tr><td>7f</td><td>Müller, M</td><td>Wraps</td><td>127</td><td>Tabea N., Benito P.</td><td>Greta L., Khoa L.</td><td>Tim H., Lenny J.</td></tr></tbody></table></div>
+    </section>
+    <section class="lesson-step org-slide">
+      <h2>Aufsichten · Klassen 8 und 9</h2>
+      <p class="org-time">Zeugnisausgabe: 8:10–8:55 Uhr · Aufsichten: 9:00–10:10 Uhr | 10:10–11:20 Uhr | 11:20–12:30 Uhr</p>
+      <div class="org-table-wrap"><table class="org-table"><thead><tr><th>Klasse</th><th>Leitung / Stellv.</th><th>Angebot</th><th>Raum</th><th>9:00–10:10</th><th>10:10–11:20</th><th>11:20–12:30</th></tr></thead><tbody><tr><td>8a</td><td>Schnabel</td><td>Lebkuchen verzieren</td><td>137</td><td>Konstantin R.</td><td>Linna P.</td><td>Paul M.</td></tr><tr><td>8b</td><td>Enyedi</td><td>Bingo</td><td>223</td><td>Joelle S.</td><td>Madelein S.</td><td>Eduard P.</td></tr><tr><td>8c</td><td>Pillatzki</td><td>Weihnachtskaraoke</td><td>222</td><td>Emmanuzel S.</td><td>Ella S.</td><td>Luca R.</td></tr><tr><td>8d</td><td>Weinkauf</td><td>Spieleparadies</td><td>123</td><td>David V.</td><td>Eric W.</td><td>Moritz S.</td></tr><tr><td>8e</td><td>Richter</td><td>Volleyball</td><td>Feld 3</td><td>Emilia W.</td><td>Mattis Z.</td><td>Alfred S.</td></tr><tr><td>8f</td><td>Oppermann</td><td>Glutenfreie, vegane Waffeln</td><td>Foyer</td><td>Skylar A., Amelie B.</td><td>Ferdinand B., Frizzi F.</td><td>Armin U., Carl W.</td></tr><tr><td>9a</td><td>Schmole</td><td>Tischtennis</td><td>Feld 1</td><td>Celine B.</td><td>Levinia K.</td><td>Sophie W.</td></tr><tr><td>9b</td><td>Hermsdörfer</td><td>Kahoot</td><td>124</td><td>Bruno F.</td><td>Fynn-Louis M.</td><td>Laurenz W.</td></tr><tr><td>9c</td><td>Schulz</td><td>Crêpes</td><td>220</td><td>Oliver G., Marie-Luise H.</td><td>Johanna S., Helma T.</td><td>Karl Z.</td></tr><tr><td>9d</td><td>Franke</td><td>Schätze mal!</td><td>221</td><td>David K.</td><td>Jan W.</td><td>Constanze Z.</td></tr><tr><td>9e</td><td>Junbghänel</td><td>Hotdogs oder Sandwiches</td><td>236</td><td>Gustav K., Paul L.</td><td>Emily B., Ben-Luca K.</td><td>Elisabeth M.</td></tr><tr><td>9f</td><td>Schwert</td><td>Darts</td><td>224</td><td>Karl N.</td><td>Milan K.</td><td>Adrian R.</td></tr></tbody></table></div>
+    </section>
+    <section class="lesson-step org-slide">
+      <h2>Aufsichten · Klassen 10 und 11 sowie GTA</h2>
+      <p class="org-time">Zeugnisausgabe: 8:10–8:55 Uhr · Aufsichten: 9:00–10:10 Uhr | 10:10–11:20 Uhr | 11:20–12:30 Uhr</p>
+      <div class="org-table-wrap"><table class="org-table"><thead><tr><th>Klasse</th><th>Leitung / Stellv.</th><th>Angebot</th><th>Raum</th><th>9:00–10:10</th><th>10:10–11:20</th><th>11:20–12:30</th></tr></thead><tbody><tr><td>10a</td><td>Helbig</td><td>Mocktails</td><td>127</td><td>—</td><td>—</td><td>—</td></tr><tr><td>10b</td><td>Bittrich</td><td>—</td><td>238</td><td>—</td><td>—</td><td>—</td></tr><tr><td>10c</td><td>Koch</td><td>Chill-out-Raum</td><td>237</td><td>—</td><td>—</td><td>—</td></tr><tr><td>10d</td><td>Wild</td><td>Parcours</td><td>Feld 2</td><td>—</td><td>—</td><td>—</td></tr><tr><td>10e</td><td>Kunze</td><td>Märchen-Vorlesestunde</td><td>219</td><td>—</td><td>—</td><td>—</td></tr><tr><td>10f</td><td>Priese</td><td>Glühwein / Kakao</td><td>234</td><td>—</td><td>—</td><td>—</td></tr><tr><td>11er</td><td>Zug-Schmitz</td><td>Langos</td><td>Foyer Seite</td><td>—</td><td>—</td><td>—</td></tr><tr><td>GTA Sanitätsraum</td><td>—</td><td>Informationen</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>GTA Makerspace</td><td>—</td><td>Informationen</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+    </section>
     <section class="lesson-step">
       <h2>Stundenfrage und Zielorientierung</h2>
       <p class="quote-large">Wie wird Geschichte zur Grundlage von Identität – und wann dient sie der Abgrenzung?</p>
@@ -267,7 +311,7 @@
 
   <div class="presentation-controls" data-present-controls hidden>
     <button class="slide-button" type="button" data-slide-previous aria-label="Vorheriger Abschnitt">←</button>
-    <span class="slide-count" data-slide-count>1 / 15</span>
+    <span class="slide-count" data-slide-count>1 / 21</span>
     <button class="slide-button" type="button" data-slide-next aria-label="Nächster Abschnitt">→</button>
     <button class="menu-button" type="button" data-present-stop>Beenden</button>
   </div>
